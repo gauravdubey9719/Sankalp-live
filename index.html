@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वैदिक संकल्प जनरेटर — गौरव द्विवेदी (प्रतापगढ़)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6b1d03" />
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --surface-alt: #fff7ec;
+      --ink: #2a180d;
+      --muted: #6e5341;
+      --saffron: #c84b11;
+      --saffron-dark: #933207;
+      --gold: #b8860b;
+      --gold-light: #ffe299;
+      --border: #e6d3bd;
+      --accent-soft: #fde8d7;
+      --ok-bg: #eef8f1;
+      --ok-border: #8bc49e;
+      --ok-text: #1b5e32;
+      --warn-bg: #fff8e6;
+      --warn-border: #e0b84c;
+      --warn-text: #7a5200;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(92, 42, 10, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* भव्य हेडर एवं निर्माता बैज डिज़ाइन */
+    .topbar {
+      background: linear-gradient(135deg, #6b1d03 0%, #b33f0b 52%, #7d2504 100%);
+      color: #fffaf2;
+      padding: 20px 20px;
+      border-bottom: 4px solid #eab543;
+      box-shadow: 0 8px 28px rgba(84, 30, 5, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-sub {
+      margin: 5px 0 0;
+      font-size: 0.94rem;
+      color: #ffebc9;
+    }
+
+    .creator-showcase {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 248, 232, 0.18) 0%, rgba(120, 34, 4, 0.42) 100%);
+      border: 2px solid #f2c35b;
+      border-radius: 16px;
+      padding: 13px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(255, 235, 180, 0.35);
+      min-width: 310px;
+    }
+
+    .creator-tag {
+      display: inline-block;
+      background: #f2c35b;
+      color: #5a1802;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .creator-hero-name {
+      font-size: 1.52rem;
+      font-weight: 800;
+      color: #ffe89e;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+      margin: 2px 0 5px;
+    }
+
+    .creator-meta {
+      font-size: 0.86rem;
+      color: #fff6e5;
+      line-height: 1.48;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+      font-size: 1.12rem;
+      color: var(--saffron-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d4b99b;
+      border-radius: 9px;
+      background: #fffdfb;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(200, 75, 17, 0.14);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      background: #f2ece4;
+      color: #7c6a5b;
+      cursor: not-allowed;
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid #d7be9f;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .radio-pill input {
+      margin: 0;
+      accent-color: var(--saffron);
+    }
+
+    .note-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--saffron);
+      background: var(--saffron);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      background: var(--saffron-dark);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.secondary {
+      background: #fff8ef;
+      color: var(--saffron-dark);
+      border-color: #d4a679;
+    }
+
+    button.secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    button.ghost:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .preview-sticky {
+      position: sticky;
+      top: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .preview-sticky {
+        position: static;
+      }
+    }
+
+    .sankalp-box {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff6e8 100%);
+      border: 2px solid #dfa858;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 1.07rem;
+      line-height: 2.02;
+      white-space: pre-wrap;
+      color: #241207;
+      min-height: 280px;
+    }
+
+    /* स्पष्ट हाइलाइट स्टाइल्स */
+    .hl-panchang {
+      background: #fff1cc;
+      color: #7c2d00;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border-bottom: 2px solid #d98218;
+    }
+
+    .hl-loc {
+      background: #e6f4ea;
+      color: #13522b;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border-bottom: 2px solid #3c9b63;
+    }
+
+    .hl-amuk {
+      background: #fde2e2;
+      color: #9e1717;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px dashed #d44c4c;
+    }
+
+    .hl-person {
+      background: #e8efff;
+      color: #153c8a;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border-bottom: 2px solid #4876d0;
+    }
+
+    .hl-mantra-head {
+      display: inline-block;
+      background: #8c2e07;
+      color: #fff8eb;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .hl-sankalp-shreni-1 {
+      display: inline-block;
+      background: linear-gradient(90deg, #fff0c2 0%, #ffe08a 100%);
+      color: #6b1d03;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #c84b11;
+      box-shadow: 0 2px 6px rgba(200, 75, 17, 0.14);
+    }
+
+    .shreni-prakar-box {
+      background: linear-gradient(135deg, #fff6dc 0%, #ffe6a3 100%);
+      border: 2.5px solid #b33f0b;
+      border-left: 7px solid #6b1d03;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(107, 29, 3, 0.16);
+      position: relative;
+    }
+
+    .shreni-prakar-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #6b1d03;
+      color: #ffe89e;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .shreni-prakar-box label {
+      font-weight: 900 !important;
+      color: #5a1802 !important;
+      font-size: 0.94rem !important;
+    }
+
+    .shreni-prakar-box select {
+      font-weight: 900 !important;
+      color: #4a1201 !important;
+      background: #fffdf7 !important;
+      border: 2px solid #933207 !important;
+      box-shadow: 0 2px 6px rgba(147, 50, 7, 0.12);
+    }
+
+    .hl-shreni-val {
+      display: inline-block;
+      background: #fff0c2;
+      color: #6b1d03;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1.5px solid #b33f0b;
+      box-shadow: 0 2px 5px rgba(107, 29, 3, 0.12);
+    }
+
+    .hl-prakar-val {
+      display: inline-block;
+      background: #ffe0b2;
+      color: #4a1201;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1.5px solid #c84b11;
+      box-shadow: 0 2px 5px rgba(200, 75, 17, 0.14);
+    }
+
+    .hl-prativachan {
+      display: block;
+      margin-top: 10px;
+      background: #eef8f1;
+      border-left: 4px solid #2b7a4b;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #144729;
+      font-weight: 700;
+    }
+
+    .no-highlight .hl-panchang,
+    .no-highlight .hl-loc,
+    .no-highlight .hl-amuk,
+    .no-highlight .hl-person,
+    .no-highlight .hl-sankalp-shreni-1,
+    .no-highlight .hl-shreni-val,
+    .no-highlight .hl-prakar-val {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    /* भव्य फ़ुटर निर्माता कार्ड */
+    .footer {
+      max-width: 1260px;
+      margin: 26px auto 36px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #fffaf2 0%, #fff1dc 100%);
+      border: 2px solid #dfa858;
+      border-top: 5px solid var(--saffron);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-name {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--saffron-dark);
+      margin-bottom: 3px;
+    }
+
+    .footer-details {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 11, 4, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #fffdf9;
+      border: 2px solid #dfa858;
+      border-radius: 16px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      background: #8c2e07;
+      color: #fff8eb;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 2.05;
+      font-size: 22px;
+      color: #241207;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      .topbar,
+      .status-strip,
+      .left-column,
+      .btn-row,
+      .legend-bar,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .grid-main {
+        display: block;
+      }
+      .card, .sankalp-box, .footer {
+        box-shadow: none;
+        border-color: #999;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="brand-title">ॐ वैदिक संकल्प जनरेटर</h1>
+        <p class="brand-sub">श्री गणेश आपा पंचांग एवं श्री हृषिकेश पंचांग पद्धति • रुद्र (रौद्र) संवत्सर • वर व कन्या पक्ष पृथक संकल्प सहित</p>
+      </div>
+      <div class="creator-showcase">
+        <span class="creator-tag">✦ निर्माता एवं संकलनकर्ता ✦</span>
+        <div class="creator-hero-name">गौरव द्विवेदी</div>
+        <div class="creator-meta">
+          ग्राम पिथनपुर, पोस्ट रामापुर, तहसील कुंडा, जनपद प्रतापगढ़ (उ.प्र.)<br/>
+          मोबाइल: <strong>8400202353</strong> • ईमेल: <strong>gauravdubey9719@gmail.com</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-strip">
+      <div class="badges">
+        <span id="panchangBadge" class="badge warn">पंचांग: मानक/लाइव गणना (रुद्र संवत्सर)</span>
+        <span id="locationBadge" class="badge warn">स्थान: प्रतापगढ़, उ.प्र. (डिफ़ॉल्ट)</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="secondary" id="detectLocationBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          लाइव लोकेशन लें
+        </button>
+        <button type="button" class="secondary" id="refreshPanchangBtn">लाइव पंचांग ताज़ा करें</button>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <section class="left-column">
+        <!-- 1. संकल्प श्रेणी व प्रकार -->
+        <div class="card">
+          <h2 class="card-title">१. संकल्प श्रेणी व प्रकार चुनें</h2>
+          <div class="shreni-prakar-box" style="margin-bottom:12px;">
+            <div class="shreni-prakar-badge-top">★ मुख्य चयन बॉक्स — संकल्प श्रेणी व प्रकार (यही मुख्य है) ★</div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="categorySelect">संकल्प श्रेणी <strong class="hl-sankalp-shreni-1" style="margin-left:4px; font-size:0.8rem;">१. अनेक पूजन संकल्प (मुख्य)</strong></label>
+                <select id="categorySelect">
+                  <option value="poojan" style="font-weight:900; color:#6b1d03; background:#fff0c2;">★ अनेक पूजन संकल्प (सत्यनारायण, मानस, गृहप्रवेश, भूमिपूजन, जप, रुद्राभिषेक आदि) ★</option>
+                  <option value="vivah">विवाह संस्कार संकल्प (कन्या पक्ष / वर पक्ष पृथक)</option>
+                  <option value="kanyadaan">कन्यादान संकल्प</option>
+                  <option value="godaan">गोदान संकल्प</option>
+                  <option value="dakshina">ब्राह्मण दक्षिणा संकल्प</option>
+                  <option value="antya_godaan">अंत समय गोदान संकल्प (केवल मुमूर्षु के निमित्त)</option>
+                  <option value="antya_dakshina">अंत समय दक्षिणा द्रव्य संकल्प (केवल मुमूर्षु के निमित्त)</option>
+                </select>
+              </div>
+
+              <div id="subTypeWrap" class="field">
+                <label for="subTypeSelect">विशिष्ट संकल्प प्रकार <strong class="hl-prakar-val" style="margin-left:4px; font-size:0.8rem;">प्रकार (मुख्य)</strong></label>
+                <select id="subTypeSelect"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <!-- गृह प्रवेश / भूमि पूजन प्रकार विकल्प -->
+            <div id="grihaBhumiWrap" class="field full hidden">
+              <label for="grihaBhumiTypeSelect">गृह प्रवेश / भूमि पूजन का शास्त्रीय प्रकार चुनें</label>
+              <select id="grihaBhumiTypeSelect">
+                <option value="apoorva_griha">अपूर्व गृहप्रवेश (नवनिर्मित गृह में प्रथम प्रवेश व वास्तुशांति)</option>
+                <option value="sapoorva_griha">सपूर्व गृहप्रवेश (पुनः प्रवेश / जीर्णोद्धार गृहप्रवेश)</option>
+                <option value="dwandwa_griha">द्वन्द्व / अन्य गृहप्रवेश एवं वास्तु पूजन</option>
+                <option value="bhoomi_pujan">भूमि पूजन, शिलान्यास एवं खात-पूजन</option>
+              </select>
+            </div>
+
+            <!-- जप / अनुष्ठान विवरण विकल्प -->
+            <div id="japaOptionsWrap" class="field full hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="japaMantraInput">इष्ट देव / मंत्र नाम (खाली रहने पर '(अमुक) देवताप्रीत्यर्थं')</label>
+                  <input type="text" id="japaMantraInput" placeholder="जैसे: महामृत्युंजय मंत्र / गायत्री मंत्र / श्रीहनुमान चालीसा" />
+                </div>
+                <div class="field">
+                  <label for="japaCountInput">जप / पाठ संख्या (वैकल्पिक)</label>
+                  <input type="text" id="japaCountInput" placeholder="जैसे: सवा लक्ष (१,२५,०००) / एकादश सहस्र (११,०००) / १०८ आवृत्ति" />
+                </div>
+              </div>
+            </div>
+
+            <!-- रुद्राभिषेक प्रकार एवं अभिषेक द्रव्य विकल्प -->
+            <div id="rudraOptionsWrap" class="field full hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="rudraTypeSelect">रुद्राभिषेक प्रकार</label>
+                  <select id="rudraTypeSelect">
+                    <option value="ekadashini">रुद्राष्टाध्यायी एकादशिनी / लघुरुद्र अभिषेक</option>
+                    <option value="maharudra">महारुद्र / अतिरुद्र अभिषेक</option>
+                    <option value="parthiv">पार्थिव शिवलिंग निर्माण एवं रुद्राभिषेक</option>
+                    <option value="shravan_shivratri">महाशिवरात्रि / श्रावण मास विशेष रुद्राभिषेक</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rudraDravyaSelect">अभिषेक द्रव्य</label>
+                  <select id="rudraDravyaSelect">
+                    <option value="ganga_dugdha">गङ्गाजल, दुग्ध एवं पञ्चामृत धारा</option>
+                    <option value="ikshu_rasa">इक्षुरस (गन्ने के रस) से लक्ष्मी-प्राप्त्यर्थ</option>
+                    <option value="ghrita">गोघृत धारा से वंश-वृद्धि एवं आरोग्यार्थ</option>
+                    <option value="madhu">मधु (शहद) एवं शर्करा से पाप-क्षयार्थ</option>
+                    <option value="shuddha_jala">शुद्ध जल एवं बिल्वपत्र-समर्पण सहित</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- विवाह पक्ष चयन (केवल विवाह श्रेणी में दिखेगा) -->
+            <div id="vivahPakshaWrap" class="field full hidden">
+              <label>विवाह पक्ष चुनें (कन्या पक्ष एवं वर पक्ष के अलग-अलग मंत्र)</label>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="vivahPaksha" value="kanya" checked />
+                  कन्या पक्ष (कन्या के पिता / भ्राता द्वारा)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="vivahPaksha" value="var" />
+                  वर पक्ष (वर / वर के पिता द्वारा)
+                </label>
+              </div>
+            </div>
+
+            <!-- कन्या पक्ष में कर्ता का संबंध (पिता या भ्राता) -->
+            <div id="kanyaRelationWrap" class="field full hidden">
+              <label>कन्या पक्ष में संकल्प कर्ता का संबंध</label>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="kanyaRelation" value="pita" checked />
+                  कन्या के पिता (स्वकन्यायाः / मम कन्यायाः)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="kanyaRelation" value="bhrata" />
+                  कन्या के भ्राता / भाई (स्वभगिन्याः)
+                </label>
+              </div>
+            </div>
+
+            <div id="manasSamputWrap" class="field full hidden">
+              <label for="samputSelect">श्रीरामचरितमानस सम्पुट चौपाई / मंत्र चुनें</label>
+              <select id="samputSelect"></select>
+            </div>
+
+            <div id="customSamputWrap" class="field full hidden">
+              <label for="customSamputInput">स्वयं का सम्पुट मंत्र / चौपाई लिखें</label>
+              <textarea id="customSamputInput" rows="3" placeholder="यहाँ अपनी चुनी हुई मानस चौपाई, दोहा अथवा मंत्र स्वयं लिखें..."></textarea>
+              <div class="note-box">इस विकल्प में आप अपनी इच्छानुसार सम्पुट-पाठ लिख सकते हैं। लिखी हुई पंक्ति संकल्प में यथावत् प्रदर्शित होगी।</div>
+            </div>
+
+            <div id="customPurposeWrap" class="field full hidden">
+              <label for="customPurposeInput">विशेष पूजन / कर्म का नाम व प्रयोजन</label>
+              <input type="text" id="customPurposeInput" placeholder="जैसे: श्रीमद्भागवत सप्ताह पारायण / सुन्दरकाण्ड पाठ / मुण्डन संस्कार..." />
+            </div>
+          </div>
+          <div id="categoryHint" class="note-box"></div>
+        </div>
+
+        <!-- 2. कर्ता, गोत्र, उपाधि व सहभागी विवरण -->
+        <div class="card">
+          <h2 class="card-title">२. कर्ता / यजमान / वर-कन्या विवरण</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label id="gotraLabel" for="gotraInput">संकल्प कर्ता का गोत्र (खाली छोड़ने पर '(अमुक)')</label>
+              <input type="text" id="gotraInput" placeholder="खाली छोड़ें या गोत्र लिखें (जैसे: भारद्वाज, शाण्डिल्य)" />
+            </div>
+
+            <div class="field">
+              <label id="nameLabel" for="nameInput">संकल्प कर्ता का नाम (खाली छोड़ने पर '(अमुक)')</label>
+              <input type="text" id="nameInput" placeholder="खाली छोड़ें या नाम लिखें" />
+            </div>
+
+            <div id="upadhiWrap" class="field">
+              <label for="upadhiSelect">वर्णादि उपाधि (शर्मा / वर्मा / गुप्तः)</label>
+              <select id="upadhiSelect">
+                <option value="sharma_varma_gupta">शर्मा / वर्मा / गुप्तोऽहम् (विकल्प सहित)</option>
+                <option value="sharma">शर्मा / शर्मणः</option>
+                <option value="varma">वर्मा / वर्मणः</option>
+                <option value="gupta">गुप्तः / गुप्तस्य</option>
+                <option value="dasa">दासः / दासस्य</option>
+                <option value="none">केवल नाम (बिना उपाधि)</option>
+              </select>
+            </div>
+
+            <div id="reciterModeWrap" class="field">
+              <label>पाठ / संकल्प वाचन विधि</label>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="reciterMode" value="self" checked />
+                  स्वयं बोलें (अहं ... करिष्ये)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="reciterMode" value="brahmin" />
+                  ब्राह्मण यजमान के नाम से पढ़ें
+                </label>
+              </div>
+            </div>
+
+            <div id="spouseModeWrap" class="field full">
+              <label>पत्नी व परिवार सहित संकल्प विकल्प</label>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="spouseMode" value="ekaki" checked />
+                  एकाकी (केवल कर्ता)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="spouseMode" value="sapatnika" />
+                  सपत्नीकः / सपत्नीकस्य (पत्नी सहित)
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="spouseMode" value="sakutumba" />
+                  सपत्नीकः सकुटुम्बः सपरिवारः
+                </label>
+              </div>
+            </div>
+
+            <div id="wifeNameWrap" class="field full hidden">
+              <label for="wifeNameInput">धर्मपत्नी का नाम (वैकल्पिक — खाली रहने पर 'सपत्नीकः')</label>
+              <input type="text" id="wifeNameInput" placeholder="धर्मपत्नी का नाम लिखें (वैकल्पिक)" />
+            </div>
+
+            <div id="antyaMethodWrap" class="field full hidden">
+              <label for="antyaMethodSelect">अंत समय दान वाचन विधि (केवल एक मुमूर्षु जीव के लिए)</label>
+              <select id="antyaMethodSelect">
+                <option value="brahmin_for_mumurshu">१. ब्राह्मण द्वारा मुमूर्षु के निमित्त पाठ (मुमूर्षु जीव का नाम लेकर)</option>
+                <option value="relative_for_mumurshu">२. पुत्र / परिजन द्वारा मुमूर्षु के निमित्त दान</option>
+                <option value="self_mumurshu">३. मुमूर्षु द्वारा स्वयं संकल्प</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- विवाह संस्कार के अतिरिक्त फ़ील्ड -->
+          <div id="vivahFieldsBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+            <label style="display:block; margin-bottom:8px; color:var(--saffron-dark);">विवाह संस्कार विवरण (वर एवं कन्या/वधू — खाली रहने पर '(अमुक)' हाइलाइट होगा)</label>
+            <div class="form-grid">
+              <div class="field">
+                <label for="brideName">कन्या / वधू का नाम</label>
+                <input type="text" id="brideName" placeholder="खाली रहने पर (अमुक) नाम्न्याः / (अमुकी)" />
+              </div>
+              <div class="field">
+                <label for="brideGotra">कन्या / वधू का गोत्र</label>
+                <input type="text" id="brideGotra" placeholder="खाली रहने पर (अमुक) गोत्रायाः" />
+              </div>
+              <div class="field">
+                <label for="groomName">वर का नाम</label>
+                <input type="text" id="groomName" placeholder="खाली रहने पर (अमुक) नामकम् / वरः" />
+              </div>
+              <div class="field">
+                <label for="groomGotra">वर का गोत्र</label>
+                <input type="text" id="groomGotra" placeholder="खाली रहने पर (अमुक) गोत्रम् / गोत्रः" />
+              </div>
+              <div class="field">
+                <label for="brideFather">कन्या के पिता का नाम</label>
+                <input type="text" id="brideFather" placeholder="खाली रहने पर (अमुक)" />
+              </div>
+              <div class="field">
+                <label for="groomFather">वर के पिता का नाम</label>
+                <input type="text" id="groomFather" placeholder="खाली रहने पर (अमुक)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- कन्यादान / गोदान / दक्षिणा के अतिरिक्त फ़ील्ड -->
+          <div id="daanFieldsBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+            <label style="display:block; margin-bottom:8px; color:var(--saffron-dark);">दान / दक्षिणा / पात्र विवरण</label>
+            <div class="form-grid">
+              <div id="kanyaNameField" class="field hidden">
+                <label for="kanyaNameInput">कन्या का नाम</label>
+                <input type="text" id="kanyaNameInput" placeholder="खाली रहने पर (अमुक)-नाम्नीं कन्याम्" />
+              </div>
+              <div id="varNameField" class="field hidden">
+                <label for="varNameInput">वर का नाम व गोत्र</label>
+                <input type="text" id="varNameInput" placeholder="खाली रहने पर (अमुक)-गोत्राय (अमुक)-वराय" />
+              </div>
+              <div id="recipientField" class="field">
+                <label for="recipientInput">पात्र / पुरोहित / ब्राह्मण का नाम व गोत्र</label>
+                <input type="text" id="recipientInput" placeholder="खाली रहने पर (अमुक)-गोत्राय (अमुक)-नाम्ने ब्राह्मणेभ्यः" />
+              </div>
+              <div id="dravyaField" class="field">
+                <label for="dravyaInput">द्रव्य / गो-स्वरूप / दक्षिणा राशि (वैकल्पिक)</label>
+                <input type="text" id="dravyaInput" placeholder="जैसे: सवत्सा धेनु / हिरण्य-द्रव्य / यथाशक्ति दक्षिणा" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. स्थान व पंचांग विवरण -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>३. स्थान एवं पंचांग विवरण</span>
+            <label style="font-size:0.84rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+              <input type="checkbox" id="manualOverrideToggle" />
+              मैनुअल ओवरराइड (संपादित करें)
+            </label>
+          </h2>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="placeKindSelect">स्थान का प्रकार (ग्राम / नगर / शहर)</label>
+              <select id="placeKindSelect">
+                <option value="gram">ग्रामे (गाँव)</option>
+                <option value="nagare">नगरे (नगर / कस्बा)</option>
+                <option value="shahare">शहरे (शहर / महानगर)</option>
+                <option value="mohalla">मोहल्ले / क्षेत्रे</option>
+                <option value="auto_gram">स्वतः (नाम के अंत में 'ग्रामे' रखें)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="locPlaceLabel" for="locVillage">ग्राम / नगर / शहर का नाम</label>
+              <input type="text" id="locVillage" />
+            </div>
+            <div class="field">
+              <label for="locDistrict">जनपद / नगर</label>
+              <input type="text" id="locDistrict" />
+            </div>
+            <div class="field">
+              <label for="locState">प्रदेश / देश</label>
+              <input type="text" id="locState" />
+            </div>
+
+            <div class="field">
+              <label for="pVikramSamvat">विक्रम संवत् (वर्ष संख्या)</label>
+              <input type="text" id="pVikramSamvat" placeholder="जैसे: २०८३" />
+            </div>
+            <div class="field">
+              <label for="pSamvatsara">संवत्सर नाम (गणेश आपा / हृषिकेश)</label>
+              <input type="text" id="pSamvatsara" />
+            </div>
+            <div class="field">
+              <label for="pAyana">अयन</label>
+              <input type="text" id="pAyana" />
+            </div>
+            <div class="field">
+              <label for="pGola">गोल</label>
+              <input type="text" id="pGola" />
+            </div>
+
+            <div class="field">
+              <label for="pRitu">ऋतु</label>
+              <input type="text" id="pRitu" />
+            </div>
+            <div class="field">
+              <label for="pMasa">मास</label>
+              <input type="text" id="pMasa" />
+            </div>
+            <div class="field">
+              <label for="pPaksha">पक्ष</label>
+              <input type="text" id="pPaksha" />
+            </div>
+
+            <div class="field">
+              <label for="pTithi">तिथि</label>
+              <input type="text" id="pTithi" />
+            </div>
+            <div class="field">
+              <label for="pVasara">वासर (दिन)</label>
+              <input type="text" id="pVasara" />
+            </div>
+            <div class="field">
+              <label for="pLagna">लग्न</label>
+              <input type="text" id="pLagna" />
+            </div>
+
+            <div class="field">
+              <label for="pNakshatra">नक्षत्र</label>
+              <input type="text" id="pNakshatra" />
+            </div>
+            <div class="field">
+              <label for="pYoga">योग</label>
+              <input type="text" id="pYoga" />
+            </div>
+            <div class="field">
+              <label for="pKarana">करण</label>
+              <input type="text" id="pKarana" />
+            </div>
+
+            <div class="field">
+              <label for="pSunRashi">सूर्य राशि</label>
+              <input type="text" id="pSunRashi" />
+            </div>
+            <div class="field">
+              <label for="pMoonRashi">चन्द्र राशि</label>
+              <input type="text" id="pMoonRashi" />
+            </div>
+            <div class="field">
+              <label for="pJupiterRashi">देवगुरु बृहस्पति राशि</label>
+              <input type="text" id="pJupiterRashi" />
+            </div>
+          </div>
+          <div class="note-box">
+            <strong>नोट:</strong> गणेश आपा पंचांग एवं हृषिकेश पंचांग पद्धति के अनुसार वर्तमान संवत्सर <strong>रुद्र (रौद्र) संवत्सर</strong> रखा गया है। सटीक दैनिक तिथि, नक्षत्र, योग, करण, लग्न व ग्रह राशि हेतु आप <em>मैनुअल ओवरराइड</em> ऑन करके किसी भी मान को तुरंत बदल सकते हैं।
+          </div>
+        </div>
+      </section>
+
+      <!-- दायाँ स्तंभ: लाइव संकल्प प्रिव्यू -->
+      <section class="preview-sticky">
+        <div class="card">
+          <h2 class="card-title">
+            <span>४. तैयार वैदिक संकल्प (हाइलाइट सहित)</span>
+            <span id="activeCategoryBadge" class="badge">पूजन संकल्प</span>
+          </h2>
+
+          <!-- रंग संकेत व हाइलाइट टॉगल -->
+          <div class="legend-bar">
+            <span class="hl-panchang">पंचांग / तिथि-नक्षत्र</span>
+            <span class="hl-loc">स्थान</span>
+            <span class="hl-amuk">(अमुक) स्थान</span>
+            <span class="hl-person">भरा हुआ नाम/गोत्र</span>
+            <strong class="hl-shreni-val">श्रेणी (मुख्य)</strong>
+            <strong class="hl-prakar-val">प्रकार (मुख्य)</strong>
+            <strong class="hl-sankalp-shreni-1">संकल्प श्रेणी १ (पूजन मुख्य)</strong>
+            <label style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.83rem;">
+              <input type="checkbox" id="highlightToggle" checked />
+              रंगीन हाइलाइट दिखाएँ
+            </label>
+          </div>
+
+          <div id="sankalpOutput" class="sankalp-box" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="button" id="copyBtn">संकल्प कॉपी करें</button>
+            <button type="button" class="secondary" id="reciteBtn">बड़े अक्षरों में पाठ मोड</button>
+            <button type="button" class="secondary" id="printBtn">प्रिंट / PDF निकालें</button>
+            <button type="button" class="ghost" id="resetBtn">फ़ॉर्म रीसेट करें</button>
+          </div>
+
+          <div id="toastMsg" class="toast"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <div class="footer-name">निर्माता एवं संकलन: गौरव द्विवेदी</div>
+      <div class="footer-details">
+        निवास स्थान: ग्राम पिथनपुर, पोस्ट रामापुर, तहसील कुंडा, जनपद प्रतापगढ़, उत्तर प्रदेश
+      </div>
+    </div>
+    <div class="footer-details" style="text-align:right;">
+      <div>मोबाइल नं.: <strong>8400202353</strong></div>
+      <div>ईमेल: <strong>gauravdubey9719@gmail.com</strong></div>
+    </div>
+  </footer>
+
+  <!-- बड़ा पाठ मोड मोडल -->
+  <div id="reciteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong id="modalTitle">संकल्प पाठ मोड</strong>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="secondary" id="fontDecBtn">A-</button>
+          <button type="button" class="secondary" id="fontIncBtn">A+</button>
+          <button type="button" class="secondary" id="modalCopyBtn">कॉपी</button>
+          <button type="button" id="closeModalBtn">बंद करें</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SAMPUT_LIST = [
+        { id:"sarva_mangal", label:"१. सर्वमङ्गल एवं विघ्नशान्ति — मंगल भवन अमंगल हारी", text:"मङ्गल भवन अमङ्गल हारी। द्रवउ सो दसरथ अजिर बिहारी॥" },
+        { id:"sankat_nash", label:"२. संकट एवं कष्ट निवारण — जपहिं नामु जन आरत भारी", text:"जपहिं नामु जन आरत भारी। मिटहिं कुसंकट होहिं सुखारी॥" },
+        { id:"ram_naam", label:"३. श्रीरामनाम महिमा — राम नाम मनिदीप धरु", text:"राम नाम मनिदीप धरु जीह देहरीं द्वार। तुलसी भीतर बाहेरहुँ जौं चाहसि उजिआर॥" },
+        { id:"rog_shanti", label:"४. रोग-शोक एवं ताप शान्ति — दैहिक दैविक भौतिक तापा", text:"दैहिक दैविक भौतिक तापा। राम राज नहिं काहुहि ब्यापा॥" },
+        { id:"bhav_sagar", label:"५. भवसागर से पार — जासु नाम सुमिरत एक बारा", text:"जासु नाम सुमिरत एक बारा। उतरहिं नर भवसिंधु अपारा॥" },
+        { id:"karya_siddhi", label:"६. कार्यसिद्धि एवं मंगल प्रवेश — प्रबिसि नगर कीजे सब काजा", text:"प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥" },
+        { id:"vidya", label:"७. विद्या एवं बुद्धि — गुरु गृह गए पढ़न रघुराई", text:"गुरु गृह गए पढ़न रघुराई। अलप काल सब विद्या आई॥" },
+        { id:"santan", label:"८. सन्तान एवं सौभाग्य — भए प्रगट कृपाला", text:"भए प्रगट कृपाला दीनदयाला कौसल्या हितकारी। हरषित महतारी मुनि मन हारी अद्भुत रूप बिचारी॥" },
+        { id:"vivah", label:"९. विवाह एवं दाम्पत्य मंगल — तब जनक पाइ बसिष्ठ आयसु", text:"तब जनक पाइ बसिष्ठ आयसु ब्याह साज सँवारेऊ। मांडवी श्रुतिकीर्ति उरमिला सब कुअँरि लिई बोलाएऊ॥" },
+        { id:"dhan", label:"१०. धन-समृद्धि एवं मनोकामना — जिन्ह के रही भावना जैसी", text:"जिन्ह कें रही भावना जैसी। प्रभु मूरति तिन्ह देखी तैसी॥" },
+        { id:"bhakti", label:"११. भक्ति एवं भगवत्कृपा — निर्मल मन जन सो मोहि पावा", text:"निर्मल मन जन सो मोहि पावा। मोहि कपट छल छिद्र न भावा॥" },
+        { id:"sharan", label:"१२. शरणागति एवं रक्षा — मोरे मन प्रभु अस बिस्वासा", text:"मोरे मन प्रभु अस बिस्वासा। राम ते अधिक राम कर दासा॥" },
+        { id:"sant_sang", label:"१३. सत्संग एवं सद्बुद्धि — बिनु सत्संग", text:"बिनु सतसंग बिबेक न होई। राम कृपा बिनु सुलभ न सोई॥" },
+        { id:"parhit", label:"१४. परोपकार एवं सदाचार — परहित सरिस", text:"परहित सरिस धर्म नहि भाई। पर पीड़ा सम नहि अधमाई॥" },
+        { id:"shanti", label:"१५. शान्ति एवं परस्पर प्रेम — सब नर करहिं परस्पर प्रीती", text:"सब नर करहिं परस्पर प्रीती। चलहिं स्वधर्म निरत श्रुति नीती॥" },
+        { id:"bhay_nash", label:"१६. भय एवं विपत्ति निवारण — राम कृपा नासहिं सब रोगा", text:"राम कृपा नासहिं सब रोगा। जौं एहि भाँति बनै संजोगा॥" },
+        { id:"guru", label:"१७. गुरु-कृपा एवं ज्ञान — बंदउँ गुरु पद", text:"बंदउँ गुरु पद पदुम परागा। सुरुचि सुबास सरस अनुरागा॥" },
+        { id:"sita_ram", label:"१८. सीताराम कृपा — सिय राममय सब जग जानी", text:"सिय राममय सब जग जानी। करउँ प्रनाम जोरि जुग पानी॥" },
+        { id:"prem_bhakti", label:"१९. निष्कपट प्रेम एवं भगवद्भक्ति — रामहि केवल प्रेमु पिआरा", text:"रामहि केवल प्रेमु पिआरा। जानि लेउ जो जाननिहारा॥" },
+        { id:"safalta", label:"२०. मनोरथ एवं सफलता — सुनु सिय सत्य असीस हमारी", text:"सुनु सिय सत्य असीस हमारी। पूजिहि मनकामना तुम्हारी॥" },
+        { id:"rajya", label:"२१. लोककल्याण एवं सुशासन — राम राज बैठें त्रैलोका", text:"राम राज बैठें त्रैलोका। हरषित भए गए सब सोका॥" },
+        { id:"mangal_drishti", label:"२२. शुभदृष्टि एवं कृपा — सन्मुख होइ जीव", text:"सन्मुख होइ जीव मोहि जबहीं। जन्म कोटि अघ नासहिं तबहीं॥" },
+        { id:"prem", label:"२३. प्रेम एवं निष्कपट भक्ति — एहि तन कर फल", text:"एहि तन कर फल बिषय न भाई। स्वर्गउ स्वल्प अंत दुखदाई॥" },
+        { id:"dharma", label:"२४. धर्म, नीति एवं मर्यादा — धरम न दूसर", text:"धरम न दूसर सत्य समाना। आगम निगम पुरान बखाना॥" },
+        { id:"custom", label:"२५. स्वयं का सम्पुट लिखें — अपनी चौपाई / मंत्र", text:"" }
+      ];
+
+      const SUBTYPES = {
+        poojan: [
+          { value: "satyanarayan", label: "श्री सत्यनारायण पूजन एवं कथा श्रवण" },
+          { value: "ramcharitmanas", label: "श्रीरामचरितमानस अखण्ड / नवाह्न / पारायण पाठ (सम्पुट सहित)" },
+          { value: "valmiki_ramayana", label: "वाल्मीकीय रामायण पारायण / पूजन" },
+          { value: "durga_kalash", label: "श्री दुर्गा पूजन / नवरात्रि कलश स्थापना" },
+          { value: "griha_pravesh", label: "गृह प्रवेश एवं वास्तु शांति पूजन" },
+          { value: "bhoomi_pujan", label: "भूमि पूजन एवं शिलान्यास पूजन" },
+          { value: "japa_anushthan", label: "जप / मंत्र अनुष्ठान एवं स्तोत्र पाठ पूजन" },
+          { value: "rudrabhishek", label: "भगवान शिव रुद्राभिषेक आदि पूजन" },
+          { value: "ganesh_poojan", label: "श्री गणेश पूजन" },
+          { value: "navagraha_vastu", label: "नवग्रह शांति एवं अन्य विशेष पूजन" },
+          { value: "any_poojan", label: "अन्य विशेष पूजन (स्वयं लिखें)" }
+        ],
+        vivah: [
+          { value: "tilak_varpuja", label: "तिलक / वरपूजन एवं गौरी-गणपति कलशस्थापन (कन्या व वर पक्ष पृथक)" },
+          { value: "varavaran", label: "वरवरण संकल्प (वर द्वारा 'वृतोऽस्मि' प्रतिवचन सहित)" },
+          { value: "bariksha", label: "बरक्षा / वाग्दान (फलदान) संकल्प (कन्या व वर पक्ष पृथक)" },
+          { value: "mandap_matrika", label: "मंडप पूजन, मातृका पूजन एवं गणेश पूजन" },
+          { value: "barat_swagat", label: "बारात प्रस्थान एवं जनवासा / स्वागत" },
+          { value: "dwarchar", label: "द्वारचार / द्वारपूजा संकल्प (कन्या पिता व वर पक्ष पृथक)" },
+          { value: "varmala", label: "वर-वधू परस्पर वरमाला / जयमाल संकल्प" },
+          { value: "vivah_kanyadaan", label: "विवाह कन्यादान संकल्प" },
+          { value: "panigrahan_saptapadi", label: "पाणिग्रहण, लाजाहोम एवं सप्तपदी संकल्प" },
+          { value: "chaturthi_vidai", label: "चतुर्थी कर्म, मंगलकामना एवं विदाई" }
+        ],
+        kanyadaan: [
+          { value: "standard_kanyadaan", label: "शास्त्रीय कन्यादान संकल्प" }
+        ],
+        godaan: [
+          { value: "savatsa_godaan", label: "सवत्सा गोदान / गोनिष्क्रय द्रव्य संकल्प" }
+        ],
+        dakshina: [
+          { value: "brahmin_dakshina", label: "कर्म साङ्गता एवं ऋत्विग्-ब्राह्मण दक्षिणा संकल्प" }
+        ],
+        antya_godaan: [
+          { value: "antya_godaan_main", label: "अंत समय गोदान संकल्प (वैतरणी तरणार्थ — केवल एक मुमूर्षु के निमित्त)" }
+        ],
+        antya_dakshina: [
+          { value: "antya_dakshina_main", label: "अंत समय दक्षिणा द्रव्य संकल्प (केवल एक मुमूर्षु के निमित्त)" }
+        ]
+      };
+
+      const CATEGORY_HINTS = {
+        poojan: "अनेक पूजन संकल्प: श्री सत्यनारायण पूजन, ससम्पुट श्रीरामचरितमानस पाठ, वाल्मीकीय रामायण, दुर्गा कलश स्थापना, गृह प्रवेश, भूमि पूजन, जप अनुष्ठान, रुद्राभिषेक आदि।",
+        vivah: "विवाह संस्कार संकल्प: ऊपर 'कन्या पक्ष' या 'वर पक्ष' चुनने पर तिलक, वरवरण (वर प्रतिवचन सहित), बरक्षा, द्वारपूजा आदि के पृथक-पृथक शास्त्रीय संकल्प बनेंगे।",
+        kanyadaan: "कन्यादान संकल्प: गोत्र, कन्या का नाम, वर का नाम व पिता के नाम के साथ शास्त्रीय कन्यादान वाक्य।",
+        godaan: "गोदान संकल्प: सवत्सा गो या गोनिष्क्रय द्रव्य एवं पात्र के साथ संकल्प।",
+        dakshina: "ब्राह्मण दक्षिणा संकल्प: अनुष्ठान/कर्म की पूर्णता व त्रुटि-परिहार हेतु ब्राह्मण दक्षिणा संकल्प।",
+        antya_godaan: "अंत समय गोदान: केवल एक मुमूर्षु जीव के निमित्त बनता है (इसमें 'सपत्नीक' नहीं जुड़ता); ब्राह्मण पाठ, परिजन दान या मुमूर्षु के स्वयं पाठ की विधि चुनें।",
+        antya_dakshina: "अंत समय दक्षिणा द्रव्य: केवल एक मुमूर्षु जीव के निमित्त दान द्रव्य का संकल्प (बिना सपत्नीक के)।"
+      };
+
+      const state = {
+        panchangSource: "मानक पंचांग (रुद्र संवत्सर)",
+        locationSource: "प्रतापगढ़, उ.प्र. (डिफ़ॉल्ट)",
+        modalFontSize: 22,
+        panchang: {
+          placeKind: "gram",
+          village: "पिथनपुर (तहसील कुंडा)",
+          district: "प्रतापगढ़",
+          state: "उत्तर प्रदेश, भारत",
+          vikramSamvat: "२०८३",
+          samvatsara: "रुद्र (रौद्र)",
+          ayana: "दक्षिणायने",
+          gola: "दक्षिणगोले",
+          ritu: "हेमन्त ऋतौ",
+          masa: "मार्गशीर्ष मासे",
+          paksha: "शुक्ल पक्षे",
+          tithi: "षष्ठी तिथौ",
+          vasara: "सोमवासरे",
+          lagna: "मकर लग्ने",
+          nakshatra: "धनिष्ठा नक्षत्रे",
+          yoga: "व्याघात योगे",
+          karana: "कौलव करणे",
+          sunRashi: "धनु",
+          moonRashi: "कुम्भ",
+          jupiterRashi: "कर्क"
+        }
+      };
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function hlPanchang(text) {
+        return `<span class="hl-panchang">${escapeHtml(text)}</span>`;
+      }
+
+      function hlLoc(text) {
+        return `<span class="hl-loc">${escapeHtml(text)}</span>`;
+      }
+
+      function hlAmuk(text) {
+        return `<span class="hl-amuk">${escapeHtml(text)}</span>`;
+      }
+
+      function hlPerson(text) {
+        return `<span class="hl-person">${escapeHtml(text)}</span>`;
+      }
+
+      function hlShreni1(text) {
+        return `<strong class="hl-sankalp-shreni-1">${escapeHtml(text)}</strong>`;
+      }
+
+      function hlShreniVal(text) {
+        return `<strong class="hl-shreni-val">${escapeHtml(text)}</strong>`;
+      }
+
+      function hlPrakarVal(text) {
+        return `<strong class="hl-prakar-val">${escapeHtml(text)}</strong>`;
+      }
+
+      function showToast(msg) {
+        try {
+          const el = $("toastMsg");
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add("show");
+          clearTimeout(showToast._timer);
+          showToast._timer = setTimeout(() => {
+            el.classList.remove("show");
+          }, 2600);
+        } catch (_) {}
+      }
+
+      function getRadioValue(name, fallback) {
+        try {
+          const checked = document.querySelector(`input[name="${name}"]:checked`);
+          return checked ? checked.value : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function computeHindiCalendarDefaults(dateObj) {
+        const d = dateObj instanceof Date && !isNaN(dateObj) ? dateObj : new Date();
+        const month = d.getMonth() + 1;
+        const day = d.getDate();
+        const daysHindi = [
+          "रविवासरे",
+          "सोमवासरे",
+          "मङ्गलवासरे",
+          "बुधवासरे",
+          "गुरुवासरे",
+          "शुक्रवासरे",
+          "शनिवासरे"
+        ];
+        const vasara = daysHindi[d.getDay()] || "सोमवासरे";
+
+        const samvatsara = "रुद्र (रौद्र)";
+        const ayana = (month >= 1 && month <= 6) ? "उत्तरायने" : "दक्षिणायने";
+        const gola = (month >= 1 && month <= 6) ? "उत्तरगोले" : "दक्षिणगोले";
+
+        let ritu = "हेमन्त ऋतौ";
+        if (month === 1 || month === 2) ritu = "शिशिर ऋतौ";
+        else if (month === 3 || month === 4) ritu = "वसन्त ऋतौ";
+        else if (month === 5 || month === 6) ritu = "ग्रीष्म ऋतौ";
+        else if (month === 7 || month === 8) ritu = "वर्षा ऋतौ";
+        else if (month === 9 || month === 10) ritu = "शरद् ऋतौ";
+        else ritu = "हेमन्त ऋतौ";
+
+        const masaMap = {
+          1: "पौष / माघ मासे",
+          2: "माघ / फाल्गुन मासे",
+          3: "फाल्गुन / चैत्र मासे",
+          4: "चैत्र / वैशाख मासे",
+          5: "वैशाख / ज्येष्ठ मासे",
+          6: "ज्येष्ठ / आषाढ मासे",
+          7: "आषाढ / श्रावण मासे",
+          8: "श्रावण / भाद्रपद मासे",
+          9: "भाद्रपद / आश्विन मासे",
+          10: "आश्विन / कार्तिक मासे",
+          11: "कार्तिक / मार्गशीर्ष मासे",
+          12: "मार्गशीर्ष / पौष मासे"
+        };
+
+        let sunRashi = "धनु";
+        if ((month === 1 && day >= 14) || (month === 2 && day < 13)) sunRashi = "मकर";
+        else if ((month === 2 && day >= 13) || (month === 3 && day < 14)) sunRashi = "कुम्भ";
+        else if ((month === 3 && day >= 14) || (month === 4 && day < 14)) sunRashi = "मीन";
+        else if ((month === 4 && day >= 14) || (month === 5 && day < 15)) sunRashi = "मेष";
+        else if ((month === 5 && day >= 15) || (month === 6 && day < 15)) sunRashi = "वृषभ";
+        else if ((month === 6 && day >= 15) || (month === 7 && day < 16)) sunRashi = "मिथुन";
+        else if ((month === 7 && day >= 16) || (month === 8 && day < 17)) sunRashi = "कर्क";
+        else if ((month === 8 && day >= 17) || (month === 9 && day < 17)) sunRashi = "सिंह";
+        else if ((month === 9 && day >= 17) || (month === 10 && day < 17)) sunRashi = "कन्या";
+        else if ((month === 10 && day >= 17) || (month === 11 && day < 16)) sunRashi = "तुला";
+        else if ((month === 11 && day >= 16) || (month === 12 && day < 16)) sunRashi = "वृश्चिक";
+        else sunRashi = "धनु";
+
+        const formattedDate = d.toLocaleDateString("hi-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+
+        return {
+          vikramSamvat: "२०८३",
+          samvatsara,
+          ayana,
+          gola,
+          ritu,
+          masa: masaMap[month] || "मार्गशीर्ष मासे",
+          paksha: day <= 15 ? "शुक्ल पक्षे" : "कृष्ण पक्षे",
+          tithi: "षष्ठी तिथौ",
+          vasara,
+          lagna: "मकर लग्ने",
+          nakshatra: "धनिष्ठा नक्षत्रे",
+          yoga: "व्याघात योगे",
+          karana: "कौलव करणे",
+          sunRashi,
+          moonRashi: "कुम्भ",
+          jupiterRashi: "कर्क",
+          sourceLabel: `लाइव दिनांक (${formattedDate}) + रुद्र संवत्सर`
+        };
+      }
+
+      function populateSamputSelect() {
+        const sel = $("samputSelect");
+        if (!sel) return;
+        sel.innerHTML = "";
+        SAMPUT_LIST.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+        sel.value = "sarva_mangal";
+      }
+
+      function populateSubTypes(category, keepIfPossible) {
+        const sel = $("subTypeSelect");
+        if (!sel) return;
+        const prev = keepIfPossible ? sel.value : "";
+        const list = SUBTYPES[category] || SUBTYPES.poojan;
+        sel.innerHTML = "";
+        list.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item.value;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+        if (list.some((x) => x.value === prev)) {
+          sel.value = prev;
+        } else {
+          sel.value = list[0].value;
+        }
+      }
+
+      function syncPanchangInputs() {
+        const p = state.panchang;
+        if ($("placeKindSelect")) $("placeKindSelect").value = p.placeKind || "gram";
+        updatePlaceLabel();
+        const map = {
+          locVillage: p.village,
+          locDistrict: p.district,
+          locState: p.state,
+          pVikramSamvat: p.vikramSamvat,
+          pSamvatsara: p.samvatsara,
+          pAyana: p.ayana,
+          pGola: p.gola,
+          pRitu: p.ritu,
+          pMasa: p.masa,
+          pPaksha: p.paksha,
+          pTithi: p.tithi,
+          pVasara: p.vasara,
+          pLagna: p.lagna,
+          pNakshatra: p.nakshatra,
+          pYoga: p.yoga,
+          pKarana: p.karana,
+          pSunRashi: p.sunRashi,
+          pMoonRashi: p.moonRashi,
+          pJupiterRashi: p.jupiterRashi
+        };
+        Object.keys(map).forEach((id) => {
+          const el = $(id);
+          if (el) el.value = map[id] || "";
+        });
+      }
+
+      function readPanchangFromInputs() {
+        const p = state.panchang;
+        p.placeKind = $("placeKindSelect")?.value || "gram";
+        const rawV = ($("locVillage")?.value || "").trim() || "पिथनपुर (तहसील कुंडा)";
+        p.village = rawV.replace(/^(ग्राम|नगर|शहर|मोहल्ला)\s+/u, "");
+        p.district = ($("locDistrict")?.value || "").trim() || "प्रतापगढ़";
+        p.state = ($("locState")?.value || "").trim() || "उत्तर प्रदेश, भारत";
+        p.vikramSamvat = ($("pVikramSamvat")?.value || "").trim() || "२०८३";
+        p.samvatsara = ($("pSamvatsara")?.value || "").trim() || "रुद्र (रौद्र)";
+        p.ayana = ($("pAyana")?.value || "").trim() || "दक्षिणायने";
+        p.gola = ($("pGola")?.value || "").trim() || "दक्षिणगोले";
+        p.ritu = ($("pRitu")?.value || "").trim() || "हेमन्त ऋतौ";
+        p.masa = ($("pMasa")?.value || "").trim() || "मार्गशीर्ष मासे";
+        p.paksha = ($("pPaksha")?.value || "").trim() || "शुक्ल पक्षे";
+        p.tithi = ($("pTithi")?.value || "").trim() || "षष्ठी तिथौ";
+        p.vasara = ($("pVasara")?.value || "").trim() || "सोमवासरे";
+        p.lagna = ($("pLagna")?.value || "").trim() || "मकर लग्ने";
+        p.nakshatra = ($("pNakshatra")?.value || "").trim() || "धनिष्ठा नक्षत्रे";
+        p.yoga = ($("pYoga")?.value || "").trim() || "व्याघात योगे";
+        p.karana = ($("pKarana")?.value || "").trim() || "कौलव करणे";
+        p.sunRashi = ($("pSunRashi")?.value || "").trim() || "धनु";
+        p.moonRashi = ($("pMoonRashi")?.value || "").trim() || "कुम्भ";
+        p.jupiterRashi = ($("pJupiterRashi")?.value || "").trim() || "कर्क";
+      }
+
+      function applyManualOverrideState() {
+        const override = Boolean($("manualOverrideToggle")?.checked);
+        const ids = [
+          "placeKindSelect",
+          "placeKindSelect", "locVillage", "locDistrict", "locState",
+          "pVikramSamvat", "pSamvatsara", "pAyana", "pGola", "pRitu", "pMasa", "pPaksha",
+          "pTithi", "pVasara", "pLagna", "pNakshatra", "pYoga", "pKarana",
+          "pSunRashi", "pMoonRashi", "pJupiterRashi"
+        ];
+        ids.forEach((id) => {
+          const el = $(id);
+          if (el) el.disabled = !override;
+        });
+
+        const pBadge = $("panchangBadge");
+        const lBadge = $("locationBadge");
+        if (override) {
+          if (pBadge) {
+            pBadge.className = "badge ok";
+            pBadge.textContent = "पंचांग: मैनुअल ओवरराइड सक्रिय";
+          }
+          if (lBadge) {
+            lBadge.className = "badge ok";
+            lBadge.textContent = `स्थान: ${state.panchang.village}, ${state.panchang.district}`;
+          }
+        } else {
+          if (pBadge) {
+            pBadge.className = "badge warn";
+            pBadge.textContent = `पंचांग: ${state.panchangSource}`;
+          }
+          if (lBadge) {
+            lBadge.className = "badge";
+            lBadge.textContent = `स्थान: ${state.locationSource}`;
+          }
+        }
+      }
+
+      function updateFormVisibility() {
+        const category = $("categorySelect")?.value || "poojan";
+        const subType = $("subTypeSelect")?.value || "";
+        const samputId = $("samputSelect")?.value || "";
+        const spouseMode = getRadioValue("spouseMode", "ekaki");
+        const vivahPaksha = getRadioValue("vivahPaksha", "kanya");
+        const isAntya = (category === "antya_godaan" || category === "antya_dakshina");
+        const isVivah = (category === "vivah");
+        const isPoojan = (category === "poojan");
+
+        if ($("categoryHint")) {
+          $("categoryHint").textContent = CATEGORY_HINTS[category] || "";
+        }
+
+        // विशेष पूजन उप-विकल्प (गृह प्रवेश / भूमि पूजन / जप / रुद्राभिषेक)
+        $("grihaBhumiWrap")?.classList.toggle("hidden", !(isPoojan && (subType === "griha_pravesh" || subType === "bhoomi_pujan")));
+        if (isPoojan && subType === "bhoomi_pujan" && $("grihaBhumiTypeSelect")) {
+          $("grihaBhumiTypeSelect").value = "bhoomi_pujan";
+        }
+        $("japaOptionsWrap")?.classList.toggle("hidden", !(isPoojan && subType === "japa_anushthan"));
+        $("rudraOptionsWrap")?.classList.toggle("hidden", !(isPoojan && subType === "rudrabhishek"));
+
+        // विवाह पक्ष व संबंध विकल्प
+        $("vivahPakshaWrap")?.classList.toggle("hidden", !isVivah);
+        $("kanyaRelationWrap")?.classList.toggle("hidden", !(isVivah && vivahPaksha === "kanya"));
+
+        // अंत समय में सपत्नीक/परिवार और सामान्य पाठ विधि छिपाएँ
+        $("spouseModeWrap")?.classList.toggle("hidden", isAntya || isVivah);
+        $("reciterModeWrap")?.classList.toggle("hidden", isAntya);
+        $("antyaMethodWrap")?.classList.toggle("hidden", !isAntya);
+
+        if (isAntya) {
+          $("wifeNameWrap")?.classList.add("hidden");
+          if ($("gotraLabel")) $("gotraLabel").textContent = "मुमूर्षु जीव का गोत्र (खाली छोड़ने पर '(अमुक)')";
+          if ($("nameLabel")) $("nameLabel").textContent = "मुमूर्षु जीव का नाम (खाली छोड़ने पर '(अमुक)')";
+        } else if (isVivah) {
+          $("wifeNameWrap")?.classList.add("hidden");
+          if ($("gotraLabel")) {
+            $("gotraLabel").textContent = vivahPaksha === "kanya"
+              ? "कन्या पक्ष के संकल्पकर्ता का गोत्र (खाली रहने पर '(अमुक)')"
+              : "वर / वर पक्ष के संकल्पकर्ता का गोत्र (खाली रहने पर '(अमुक)')";
+          }
+          if ($("nameLabel")) {
+            $("nameLabel").textContent = vivahPaksha === "kanya"
+              ? "कन्या पक्ष के संकल्पकर्ता का नाम (खाली रहने पर '(अमुक)')"
+              : "वर / वर पक्ष के संकल्पकर्ता का नाम (खाली रहने पर '(अमुक)')";
+          }
+        } else {
+          $("wifeNameWrap")?.classList.toggle("hidden", spouseMode === "ekaki");
+          if ($("gotraLabel")) $("gotraLabel").textContent = "संकल्प कर्ता का गोत्र (खाली छोड़ने पर '(अमुक)')";
+          if ($("nameLabel")) $("nameLabel").textContent = "संकल्प कर्ता का नाम (खाली छोड़ने पर '(अमुक)')";
+        }
+
+        // मानस सम्पुट व कस्टम सम्पुट
+        const showManas = (isPoojan && subType === "ramcharitmanas");
+        $("manasSamputWrap")?.classList.toggle("hidden", !showManas);
+        $("customSamputWrap")?.classList.toggle("hidden", !(showManas && samputId === "custom"));
+
+        // अन्य विशेष पूजन बॉक्स
+        $("customPurposeWrap")?.classList.toggle("hidden", !(isPoojan && subType === "any_poojan"));
+
+        // विवाह बॉक्स
+        $("vivahFieldsBox")?.classList.toggle("hidden", !isVivah);
+
+        // दान/कन्यादान/गोदान/दक्षिणा अतिरिक्त फ़ील्ड
+        const showDaan = (category === "kanyadaan" || category === "godaan" || category === "dakshina" || isAntya);
+        $("daanFieldsBox")?.classList.toggle("hidden", !showDaan);
+        $("kanyaNameField")?.classList.toggle("hidden", category !== "kanyadaan");
+        $("varNameField")?.classList.toggle("hidden", category !== "kanyadaan");
+        $("recipientField")?.classList.toggle("hidden", category === "kanyadaan");
+        $("dravyaField")?.classList.toggle("hidden", category === "kanyadaan");
+
+        const badgeMap = {
+          poojan: "अनेक पूजन संकल्प",
+          vivah: vivahPaksha === "kanya" ? "विवाह संकल्प (कन्या पक्ष)" : "विवाह संकल्प (वर पक्ष)",
+          kanyadaan: "कन्यादान संकल्प",
+          godaan: "गोदान संकल्प",
+          dakshina: "ब्राह्मण दक्षिणा संकल्प",
+          antya_godaan: "अंत समय गोदान संकल्प",
+          antya_dakshina: "अंत समय दक्षिणा संकल्प"
+        };
+        if ($("activeCategoryBadge")) {
+          $("activeCategoryBadge").textContent = badgeMap[category] || "संकल्प";
+        }
+      }
+
+      function formatToken(rawVal, amukPlaceholder) {
+        const trimmed = (rawVal || "").trim();
+        if (!trimmed) {
+          return hlAmuk(amukPlaceholder);
+        }
+        return hlPerson(trimmed);
+      }
+
+      function formatUpadhiHtml(upadhi, caseType) {
+        if (upadhi === "sharma_varma_gupta") {
+          return caseType === "gen"
+            ? hlAmuk("शर्मणः / वर्मणः / गुप्तस्य")
+            : hlAmuk("शर्मा / वर्मा / गुप्तोऽहम्");
+        }
+        if (upadhi === "sharma") return hlPerson(caseType === "gen" ? "शर्मणः" : "शर्मा");
+        if (upadhi === "varma") return hlPerson(caseType === "gen" ? "वर्मणः" : "वर्मा");
+        if (upadhi === "gupta") return hlPerson(caseType === "gen" ? "गुप्तस्य" : "गुप्तः");
+        if (upadhi === "dasa") return hlPerson(caseType === "gen" ? "दासस्य" : "दासः");
+        return "";
+      }
+
+      function formatPlaceWithKind(rawPlace, kind) {
+        const clean = (rawPlace || "").trim() || "पिथनपुर (तहसील कुंडा)";
+        const stripped = clean.replace(/^(ग्राम|नगर|शहर|मोहल्ला)\s+/u, "").trim() || clean;
+        if (kind === "nagare") {
+          return `${stripped} नगरे`;
+        }
+        if (kind === "shahare") {
+          return `${stripped} शहरे`;
+        }
+        if (kind === "mohalla") {
+          return `${stripped} मोहल्ले`;
+        }
+        if (kind === "auto_gram") {
+          return /ग्रामे$/u.test(stripped) ? stripped : `${stripped} ग्रामे`;
+        }
+        return `${stripped} ग्रामे`;
+      }
+
+      function updatePlaceLabel() {
+        const kind = $("placeKindSelect")?.value || "gram";
+        const lbl = $("locPlaceLabel");
+        if (!lbl) return;
+        const labelMap = {
+          gram: "ग्राम का नाम (संकल्प में '... ग्रामे' आएगा)",
+          nagare: "नगर / कस्बे का नाम (संकल्प में '... नगरे' आएगा)",
+          shahare: "शहर / महानगर का नाम (संकल्प में '... शहरे' आएगा)",
+          mohalla: "मोहल्ले / क्षेत्र का नाम (संकल्प में '... मोहल्ले' आएगा)",
+          auto_gram: "स्थान का नाम (संकल्प में '... ग्रामे' आएगा)"
+        };
+        lbl.textContent = labelMap[kind] || "ग्राम / नगर / शहर का नाम";
+      }
+
+      function buildPanchangPreambleHtml(p) {
+        const v = (val, fallback) => (val && val.trim() ? val.trim() : fallback);
+        const formattedPlace = formatPlaceWithKind(
+          v(p.village, "पिथनपुर (तहसील कुंडा)"),
+          p.placeKind || $("placeKindSelect")?.value || "gram"
+        );
+        const village = hlLoc(formattedPlace);
+        const district = hlLoc(v(p.district, "प्रतापगढ़"));
+        const stateName = hlLoc(v(p.state, "उत्तर प्रदेश, भारत"));
+        const vikram = hlPanchang("विक्रम संवत् " + v(p.vikramSamvat, "२०८३"));
+        const samv = hlPanchang(v(p.samvatsara, "रुद्र (रौद्र)"));
+        const ayana = hlPanchang(v(p.ayana, "दक्षिणायने"));
+        const gola = hlPanchang(v(p.gola, "दक्षिणगोले"));
+        const ritu = hlPanchang(v(p.ritu, "हेमन्त ऋतौ"));
+        const masa = hlPanchang(v(p.masa, "मार्गशीर्ष मासे"));
+        const paksha = hlPanchang(v(p.paksha, "शुक्ल पक्षे"));
+        const tithi = hlPanchang(v(p.tithi, "षष्ठी तिथौ"));
+        const vasara = hlPanchang(v(p.vasara, "सोमवासरे"));
+        const lagna = hlPanchang(v(p.lagna, "मकर लग्ने"));
+        const nakshatra = hlPanchang(v(p.nakshatra, "धनिष्ठा नक्षत्रे"));
+        const yoga = hlPanchang(v(p.yoga, "व्याघात योगे"));
+        const karana = hlPanchang(v(p.karana, "कौलव करणे"));
+        const sunR = hlPanchang(v(p.sunRashi, "धनु"));
+        const moonR = hlPanchang(v(p.moonRashi, "कुम्भ"));
+        const jupR = hlPanchang(v(p.jupiterRashi, "कर्क"));
+
+        return (
+          `ॐ विष्णुर्विष्णुर्विष्णुः श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य अद्यैतस्य ब्रह्मणोह्नि द्वितीये परार्धे श्रीश्वेतबाराहकल्पे सप्तमे वैवस्वतमन्वन्तरे कृत-त्रेता-द्वापर-कलिसंज्ञानां चतुर्युगानां मध्ये वर्तमाने अष्टाविंशतितमे युगे कलियुगे कलि प्रथमचरणे तथा पञ्चाशत्कोटियोजनविस्तीर्ण-भूमण्डलान्तर्गतसप्तद्वीपमध्यवर्तिनि जम्बूद्वीपे तत्रापि श्रीगङ्गादिसरिद्भिः पाविते परम-पवित्रे भारतवर्षे भरतखंडे आर्यावर्तान्तर्गतकाशी-कुरुक्षेत्र-पुष्कर-प्रयागादि-नाना-तीर्थयुक्त कर्मभूमौ मध्यरेखाया मध्ये ${stateName} प्रदेशे ${district} जनपदे तज्जनपदान्तर्गते शुभपुण्यक्षेत्रे ${village} श्री पुण्यक्षेत्रे श्रीमन्नृपतिवीरविक्रमादित्यराज्यातीत ${vikram} ${samv} संवत्सरे, ${ayana}, ${gola}, ${ritu}, ${masa}, ${paksha}, ${tithi}, ${vasara}, ${lagna}, यथांशमुहूर्ते, ${nakshatra}, ${yoga}, ${karana}, ${sunR} राशिस्थिते श्रीसूर्ये, ${moonR} राशिस्थिते चन्द्रे, ${jupR} राशिस्थिते देवगुरौ, शेषेषु ग्रहेषु यथायथाराशिस्थानस्थितेषु सत्सु, एवं ग्रहगुणविशिष्टेऽस्मिन् शुभक्षणे श्रुति-स्मृति-पुराणोक्त-फलप्राप्ति-कामः`
+        );
+      }
+
+      function buildSankalpHtml() {
+        try {
+          if ($("manualOverrideToggle")?.checked) {
+            readPanchangFromInputs();
+          }
+          const p = state.panchang;
+          const preamble = buildPanchangPreambleHtml(p);
+
+          const category = $("categorySelect")?.value || "poojan";
+          const subType = $("subTypeSelect")?.value || "";
+          const catText = $("categorySelect")?.selectedOptions?.[0]?.textContent?.replace(/^[★\s]+|[★\s]+$/g, "") || "संकल्प श्रेणी";
+          const subText = $("subTypeSelect")?.selectedOptions?.[0]?.textContent?.trim() || "संकल्प प्रकार";
+          const shreniPrakarHeader = `<div>${hlShreniVal("श्रेणी: " + catText)} ${hlPrakarVal("प्रकार: " + subText)}</div>
+`;
+          const rawGotra = ($("gotraInput")?.value || "").trim();
+          const rawName = ($("nameInput")?.value || "").trim();
+          const upadhi = $("upadhiSelect")?.value || "sharma_varma_gupta";
+          const reciterMode = getRadioValue("reciterMode", "self");
+          const spouseMode = getRadioValue("spouseMode", "ekaki");
+          const rawWife = ($("wifeNameInput")?.value || "").trim();
+
+          const gotraPlain = rawGotra ? hlPerson(rawGotra) : hlAmuk("(अमुक)");
+          const namePlain = rawName ? hlPerson(rawName) : hlAmuk("(अमुक)");
+
+          const gotraNom = rawGotra ? `${hlPerson(rawGotra)}-गोत्रः` : `${hlAmuk("(अमुक)")}-गोत्रः`;
+          const gotraGen = rawGotra ? `${hlPerson(rawGotra)}-गोत्रस्य` : `${hlAmuk("(अमुक)")}-गोत्रस्य`;
+          const nameNom = rawName ? `${hlPerson(rawName)}-नामा` : `${hlAmuk("(अमुक)")}-नामा`;
+          const nameGen = rawName ? `${hlPerson(rawName)}-नाम्नः` : `${hlAmuk("(अमुक)")}-नाम्नः`;
+
+          const upNom = formatUpadhiHtml(upadhi, "nom");
+          const upGen = formatUpadhiHtml(upadhi, "gen");
+          const joinParts = (arr) => arr.filter(Boolean).join(" ");
+
+          const spouseNomPhrase =
+            spouseMode === "sapatnika"
+              ? (rawWife ? `सपत्नीकः (धर्मपत्नी ${hlPerson(rawWife)}-सहितः)` : "सपत्नीकः")
+              : spouseMode === "sakutumba"
+              ? (rawWife ? `सपत्नीकः (धर्मपत्नी ${hlPerson(rawWife)}-सहितः) सकुटुम्बः सपरिवारः` : "सपत्नीकः सकुटुम्बः सपरिवारः")
+              : "";
+
+          const spouseGenPhrase =
+            spouseMode === "sapatnika"
+              ? (rawWife ? `सपत्नीकस्य (धर्मपत्नी ${hlPerson(rawWife)}-सहितस्य)` : "सपत्नीकस्य")
+              : spouseMode === "sakutumba"
+              ? (rawWife ? `सपत्नीकस्य (धर्मपत्नी ${hlPerson(rawWife)}-सहितस्य) सकुटुम्बस्य सपरिवारस्य` : "सपत्नीकस्य सकुटुम्बस्य सपरिवारस्य")
+              : "";
+
+          // 1. अंत समय गोदान (केवल एक मुमूर्षु जीव के निमित्त — सपत्नीक नहीं)
+          if (category === "antya_godaan") {
+            const method = $("antyaMethodSelect")?.value || "brahmin_for_mumurshu";
+            const recipient = formatToken($("recipientInput")?.value, "(अमुक)-सुपात्र-ब्राह्मणेभ्यः");
+            const dravya = formatToken($("dravyaInput")?.value, "सवत्सां गां / गोनिष्क्रय-द्रव्यम्");
+
+            if (method === "brahmin_for_mumurshu") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen])} अस्य मुमूर्षु-जीवस्य परलोक-सद्गति-प्राप्त्यर्थं, वैतरणी-नदी-सुखतरणार्थं, समस्त-पाप-दुरित-क्षयपूर्वकं दिव्य-लोक-प्राप्त्यर्थं च ${dravya} ${recipient} इदं गोदानमहं कारयामि / संप्रददे ॥`;
+            }
+            if (method === "relative_for_mumurshu") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen])} मुमूर्षु-जीवस्य सद्गति-कामः, वैतरणी-नदी-सुखतरणार्थं, सकल-दुरित-शमनार्थं च ${dravya} ${recipient} इदं गोदानं संप्रददे ॥`;
+            }
+            return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraNom, nameNom, upNom])} मुमूर्षुः अहं मम परलोक-सद्गति-प्राप्त्यर्थं, वैतरणी-नदी-सुखतरणार्थं, समस्त-पाप-क्षयपूर्वकं भगवत्पद-प्राप्त्यर्थं च ${dravya} ${recipient} इदं गोदानं संप्रददे ॥`;
+          }
+
+          // 2. अंत समय दक्षिणा द्रव्य (केवल एक मुमूर्षु जीव के निमित्त — सपत्नीक नहीं)
+          if (category === "antya_dakshina") {
+            const method = $("antyaMethodSelect")?.value || "brahmin_for_mumurshu";
+            const recipient = formatToken($("recipientInput")?.value, "(अमुक)-ब्राह्मणेभ्यः");
+            const dravya = formatToken($("dravyaInput")?.value, "यथाशक्तिकं हिरण्य-दक्षिणा-द्रव्यम्");
+
+            if (method === "brahmin_for_mumurshu") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen])} अस्य मुमूर्षु-जीवस्य सर्व-दोष-परिहारार्थं, सद्गति-सिद्ध्यर्थं, वैदिक-कर्म-साङ्गता-सिद्ध्यर्थं च ${dravya} ${recipient} इदं दक्षिणा-द्रव्यमहं कारयामि / संप्रददे ॥`;
+            }
+            if (method === "relative_for_mumurshu") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen])} मुमूर्षु-जीवस्य परलोक-कल्याणार्थं, दोष-शमनार्थं च ${dravya} ${recipient} इदं दक्षिणा-द्रव्यं संप्रददे ॥`;
+            }
+            return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraNom, nameNom, upNom])} मुमूर्षुः अहं मम सर्व-पाप-शमनार्थं, सद्गति-प्राप्त्यर्थं च ${dravya} ${recipient} इदं दक्षिणा-द्रव्यं संप्रददे ॥`;
+          }
+
+          // 3. कन्यादान संकल्प
+          if (category === "kanyadaan") {
+            const kanya = formatToken($("kanyaNameInput")?.value, "(अमुक)-नाम्नीं कन्याम्");
+            const varInfo = formatToken($("varNameInput")?.value, "(अमुक)-गोत्राय (अमुक)-वराय");
+            if (reciterMode === "brahmin") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen, spouseGenPhrase])} यजमानस्य आत्मनः पितृणां च अक्षय-स्वर्ग-लोक-प्राप्ति-कामः, धर्म-प्रजा-सम्पत्-सिद्ध्यर्थं, श्रीसीताराम-प्रीत्यर्थं च इमां सुकृताम् ${kanya} ${varInfo} विष्णवे तुभ्यमहं कन्यादानं संप्रददामि इति यजमानः संप्रददाति ॥`;
+            }
+            return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraNom, nameNom, upNom, spouseNomPhrase])} अहम् आत्मनः पितृणां च अक्षय-स्वर्ग-लोक-प्राप्ति-कामः, धर्म-प्रजा-सम्पत्-सिद्ध्यर्थं, श्रीसीताराम-प्रीत्यर्थं च इमां सुकृताम् ${kanya} ${varInfo} विष्णवे तुभ्यमहं कन्यादानं संप्रददे ॥`;
+          }
+
+          // 4. गोदान संकल्प
+          if (category === "godaan") {
+            const recipient = formatToken($("recipientInput")?.value, "(अमुक)-सुपात्र-ब्राह्मणेभ्यः");
+            const dravya = formatToken($("dravyaInput")?.value, "सवत्सां धेनुं / गोनिष्क्रय-द्रव्यम्");
+            if (reciterMode === "brahmin") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen, spouseGenPhrase])} यजमानस्य सकल-पाप-क्षयपूर्वकम् आयुरारोग्य-धन-धान्य-सद्गति-प्राप्त्यर्थं ${dravya} ${recipient} गोदानं यजमानः संप्रददाति ॥`;
+            }
+            return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraNom, nameNom, upNom, spouseNomPhrase])} अहं सकल-पाप-क्षयपूर्वकम् आयुरारोग्य-धन-धान्य-सद्गति-प्राप्त्यर्थं ${dravya} ${recipient} गोदानं संप्रददे ॥`;
+          }
+
+          // 5. ब्राह्मण दक्षिणा संकल्प
+          if (category === "dakshina") {
+            const recipient = formatToken($("recipientInput")?.value, "(अमुक)-ऋत्विग्-ब्राह्मणेभ्यः");
+            const dravya = formatToken($("dravyaInput")?.value, "यथाशक्ति दक्षिणा-द्रव्यम्");
+            if (reciterMode === "brahmin") {
+              return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraGen, nameGen, upGen, spouseGenPhrase])} यजमानस्य अद्य कृतस्य एतत्कर्मणः साङ्गता-सिद्ध्यर्थं, मन्त्र-तन्त्र-क्रिया-लोप-दोष-परिहारार्थं, सर्व-मनोरथ-सिद्ध्यर्थं च ${dravya} ${recipient} इदं दक्षिणा-द्रव्यं यजमानः ददाति ॥`;
+            }
+            return `${shreniPrakarHeader}${preamble}
+
+${joinParts([gotraNom, nameNom, upNom, spouseNomPhrase])} अहम् अद्य कृतस्य एतत्कर्मणः साङ्गता-सिद्ध्यर्थं, मन्त्र-तन्त्र-क्रिया-लोप-दोष-परिहारार्थं, सर्व-मनोरथ-सिद्ध्यर्थं च ${dravya} ${recipient} इदं दक्षिणा-द्रव्यं ददामि ॥`;
+          }
+
+          // 6. विवाह संस्कार संकल्प (कन्या पक्ष एवं वर पक्ष पृथक-पृथक)
+          if (category === "vivah") {
+            const vivahPaksha = getRadioValue("vivahPaksha", "kanya");
+            const kanyaRelation = getRadioValue("kanyaRelation", "pita");
+
+            const bNameRaw = ($("brideName")?.value || "").trim();
+            const bGotraRaw = ($("brideGotra")?.value || "").trim();
+            const gNameRaw = ($("groomName")?.value || "").trim();
+            const gGotraRaw = ($("groomGotra")?.value || "").trim();
+            const bFatherRaw = ($("brideFather")?.value || "").trim();
+            const gFatherRaw = ($("groomFather")?.value || "").trim();
+
+            const bName = bNameRaw ? hlPerson(bNameRaw) : hlAmuk("(अमुक)");
+            const bNameAmuki = bNameRaw ? hlPerson(bNameRaw) : hlAmuk("(अमुकी)");
+            const bGotra = bGotraRaw ? hlPerson(bGotraRaw) : hlAmuk("(अमुक)");
+            const gName = gNameRaw ? hlPerson(gNameRaw) : hlAmuk("(अमुक)");
+            const gGotra = gGotraRaw ? hlPerson(gGotraRaw) : hlAmuk("(अमुक)");
+            const bFather = bFatherRaw ? hlPerson(bFatherRaw) : hlAmuk("(अमुक)");
+            const gFather = gFatherRaw ? hlPerson(gFatherRaw) : hlAmuk("(अमुक)");
+
+            const relText = kanyaRelation === "bhrata"
+              ? `${hlPerson("स्वभगिन्याः")}`
+              : `${hlPerson("स्वकन्यायाः")}`;
+
+            const upadhiSelf =
+              upadhi === "sharma_varma_gupta"
+                ? hlAmuk("शर्मा / वर्मा / गुप्तोऽहं")
+                : upadhi === "sharma"
+                ? hlPerson("शर्मोऽहं")
+                : upadhi === "varma"
+                ? hlPerson("वर्मोऽहं")
+                : upadhi === "gupta"
+                ? hlPerson("गुप्तोऽहं")
+                : upadhi === "dasa"
+                ? hlPerson("दासोऽहं")
+                : hlPerson("नामाऽहं");
+
+            if (subType === "tilak_varpuja") {
+              if (vivahPaksha === "kanya") {
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">संकल्प (कन्या पक्ष — तिलक / वरपूजन)</span>
+` +
+                  `${preamble}
+
+` +
+                  `${gotraPlain} गोत्रोत्पन्नः ${namePlain} ${upadhiSelf}, ${bGotra} गोत्रायाः, ${bName} नाम्न्याः ${relText} विवाहाङ्गभूत वरपूजन पूर्वकं वरवरण कर्मणि शुभता सिद्ध्यर्थं गौरी-गणपति कलशस्थापनं नवग्रहादीनां स्मरणं पूजनं च करिष्ये ॥`
+                );
+              } else {
+                const varSelfGotra = rawGotra ? hlPerson(rawGotra) : gGotra;
+                const varSelfName = rawName ? hlPerson(rawName) : gName;
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">संकल्प (वर पक्ष — तिलक / वरवृत्ति)</span>
+` +
+                  `${preamble}
+
+` +
+                  `शुभमुहूर्ते ${varSelfGotra} गोत्रोत्पन्नः ${varSelfName} ${upadhiSelf} स्वकीय विवाहाङ्गभूत वरवृत्ति कर्मणि शुभता सिद्ध्यर्थं गौरी-गणपति कलशस्थापनं नवग्रहादीनां स्मरणं पूजनं च करिष्ये ॥`
+                );
+              }
+            }
+
+            if (subType === "varavaran") {
+              const relVaravaran = kanyaRelation === "bhrata"
+                ? `${hlPerson("स्वभगिन्याः")} (कन्यायाः)`
+                : `${hlPerson("स्वकन्यायाः")}`;
+              if (vivahPaksha === "kanya") {
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">वरवरण संकल्प (कन्या पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `ॐ अद्य पूर्वोच्चारित ग्रह-गुण-गण विशेषण विशिष्टायां शुभ-पुण्य तिथौ ${gotraPlain} गोत्रः, ${namePlain} नामाऽहं, ${relVaravaran} ${bGotra} गोत्रायाः ${bNameAmuki} नाम्न्याः विवाहाङ्गभूत वर-वरण कर्मणि ${gGotra} गोत्रम्, ${gName} नामकम् वरं सुपूजितमेभिः कुंकुमाक्त तण्डुल पूरित पात्र चन्दन, नारिकेल, पूगीफल, हरिद्रा, दूर्वा वस्त्रादिभिः यथाशक्ति द्रव्यैश्च त्वामहं वृणे ॥` +
+                  `<span class="hl-prativachan">वर सामग्री लेकर कहे (प्रतिवचन):<br/>वृतोऽस्मि । ॐ द्यौस्त्वा ददातु पृथिवी त्वा प्रतिगृह्णातु ॥</span>`
+                );
+              } else {
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">वरवरण प्रतिवचन एवं स्वीकृति (वर पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `${gGotra} गोत्रः, ${gName} नामाऽहं कन्यापक्षतः प्रदत्तां वरवरण-पूजा-सामग्रीं गृह्णन् वदामि —<br/>` +
+                  `<span class="hl-prativachan">वृतोऽस्मि । ॐ द्यौस्त्वा ददातु पृथिवी त्वा प्रतिगृह्णातु ॥</span>`
+                );
+              }
+            }
+
+            if (subType === "dwarchar") {
+              if (vivahPaksha === "kanya") {
+                const kanyaNameInDwar = bNameRaw ? `${hlPerson(bNameRaw)} नाम्न्याः` : `${hlAmuk("(अमुकी)")} नाम्न्याः`;
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">द्वारपूजा संकल्प (कन्या पिता / कन्या पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `ॐ अद्य शुभ पुण्य तिथौ ${gotraPlain}-गोत्रः, ${namePlain}-नामाऽहं मम ${kanyaNameInDwar} कन्यायाः विवाहाङ्गभूत द्वार-पूजनाख्ये कर्मणि शुभता सिद्ध्यर्थम् गणेशादीनां पूजनम् वर पूजनञ्चाहं करिष्ये ॥`
+                );
+              } else {
+                const varDwarGotra = rawGotra ? hlPerson(rawGotra) : gGotra;
+                const varDwarName = rawName ? hlPerson(rawName) : gName;
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">द्वारपूजा संकल्प (वर पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `अद्य शुभ पुण्य तिथौ ${varDwarGotra}-गोत्रः, ${varDwarName}-नामाऽहं स्वकीय विवाहाङ्गभूत द्वार-पूजनाख्ये कर्मणि शुभता सिद्ध्यर्थम् गणेशादीनाम् पूजनम् अहम् करिष्ये ॥`
+                );
+              }
+            }
+
+            if (subType === "bariksha") {
+              if (vivahPaksha === "kanya") {
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">बरक्षा / वाग्दान संकल्प (कन्या पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `${gotraPlain} गोत्रोत्पन्नः ${namePlain} ${upadhiSelf}, ${bGotra} गोत्रायाः ${bName} नाम्न्याः ${relText} विवाहाङ्गभूत वर-परीक्षा (बरक्षा) एवं वाग्दान-फलदान-कर्मणि ${gGotra} गोत्राय ${gName} वराय शुभता-सिद्ध्यर्थं श्रीगणेश-गौरी-पूजनपूर्वकं वाग्दान-कर्म करिष्ये ॥`
+                );
+              } else {
+                const varBarGotra = rawGotra ? hlPerson(rawGotra) : gGotra;
+                const varBarName = rawName ? hlPerson(rawName) : gName;
+                return (
+                  shreniPrakarHeader +
+                  `<span class="hl-mantra-head">बरक्षा / वाग्दान स्वीकृति संकल्प (वर पक्ष)</span>
+` +
+                  `${preamble}
+
+` +
+                  `${varBarGotra} गोत्रोत्पन्नः ${varBarName} ${upadhiSelf} स्वकीय विवाहाङ्गभूत वाग्दान-फलदान-प्रतिग्रह-कर्मणि शुभता-सिद्ध्यर्थं श्रीगणेश-गौरी-स्मरणपूर्वकं वाग्दान-कर्म करिष्ये ॥`
+                );
+              }
+            }
+
+            const otherVivahMap = {
+              mandap_matrika: `विवाह-कर्मणः साङ्गता-सिद्ध्यर्थं, विघ्न-निवारणार्थं च श्रीगणेश-मातृका-नवग्रह-कुलदेवता-पूर्वकं शुभ-मंडप-स्थापन-पूजन-कर्म करिष्ये ॥`,
+              barat_swagat: `वरयात्रा (बारात) प्रस्थान-मङ्गल-कामनापूर्वकं जनवासा-आगमन-मधुपर्क-सत्कार-पूर्वकं स्वागत-कर्म करिष्ये ॥`,
+              varmala: `अन्योन्य-प्रीति-सौहार्द-सौभाग्य-वृद्ध्यर्थं, श्रीसीताराम-गौरीशङ्कर-स्मरणपूर्वकं ${gGotra}-गोत्रस्य ${gName}-वरस्य एवं ${bGotra}-गोत्रायाः ${bName}-कन्यायाः परस्पर-वरमाला (जयमाल)-कर्म करिष्ये ॥`,
+              vivah_kanyadaan: `धर्म-प्रजा-सम्पत्-सिद्ध्यर्थं, उभय-वंश-मङ्गलार्थं च ${bFather}-पितृकायाः ${bGotra}-गोत्रायाः ${bName}-कन्यायाः ${gFather}-सुताय ${gGotra}-गोत्राय ${gName}-वराय शास्त्रीय-कन्यादान-कर्म करिष्ये ॥`,
+              panigrahan_saptapadi: `अग्नि-ब्राह्मण-साक्षिपूर्वकं पाणिग्रहण-लाजाहोम-सप्तपदी-कर्मणा ${gGotra}-गोत्रस्य ${gName}-वरस्य तथा ${bGotra}-गोत्रायाः ${bName}-वध्वाः अखंड-दाम्पत्य-सुख-सौभाग्य-सन्तति-वृद्ध्यर्थं विवाह-सप्तपदी-कर्म करिष्ये ॥`,
+              chaturthi_vidai: `विवाह-कर्मणः उत्तरार्ध-चतुर्थी-कर्म-मङ्गल-कामनापूर्वकं ${bGotra}-गोत्रायाः ${bName}-कन्यायाः सुखमय-गृहस्थ-जीवन-सौभाग्य-वृद्ध्यर्थं चतुर्थी-विदाई-मङ्गल-कर्म करिष्ये ॥`
+            };
+
+            const pakshaHeader = vivahPaksha === "kanya"
+              ? `<span class="hl-mantra-head">विवाह संकल्प (कन्या पक्ष)</span>
+`
+              : `<span class="hl-mantra-head">विवाह संकल्प (वर पक्ष)</span>
+`;
+
+            return `${shreniPrakarHeader}${pakshaHeader}${preamble}
+
+${gotraPlain}-गोत्रः ${namePlain} ${upadhiSelf} ${otherVivahMap[subType] || otherVivahMap.mandap_matrika}`;
+          }
+
+          // 7. अनेक पूजन संकल्प
+          const verbPoojan = reciterMode === "brahmin" ? "करिष्यति" : "करिष्ये";
+          const subjPoojan =
+            reciterMode === "brahmin"
+              ? `${joinParts([gotraGen, nameGen, upGen, spouseGenPhrase])} यजमानस्य`
+              : `${joinParts([gotraNom, nameNom, upNom, spouseNomPhrase])} अहम्`;
+
+          if (subType === "satyanarayan") {
+            return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} ममोपात्तदुरितक्षयपूर्वकम् श्रुति-स्मृति-पुराणोक्त-फल-प्राप्त्यर्थं समस्त-दुरितोपशमनार्थं सकल-मनोरथ-सिद्ध्यर्थं यथासम्पादित-सामग्रीभिः गणेश-गौर्यादि-सहितो वरुणाद्यावाहित-नवग्रह-देवतादि-यथोपचारैः पूजनपूर्वकं श्रीसत्यनारायणपूजनं तत्कथाश्रवणञ्च ${verbPoojan} ॥`;
+          }
+
+          if (subType === "ramcharitmanas") {
+            const samputId = $("samputSelect")?.value || "sarva_mangal";
+            const samputObj = SAMPUT_LIST.find((x) => x.id === samputId) || SAMPUT_LIST[0];
+            const samputVerse =
+              samputId === "custom"
+                ? (($("customSamputInput")?.value || "").trim() || "मङ्गल भवन अमङ्गल हारी। द्रवहु सो दसरथ अजिर बिहारी॥")
+                : samputObj.text;
+
+            const manasSubject =
+              reciterMode === "brahmin"
+                ? `${joinParts([gotraGen, nameGen, upGen, spouseGenPhrase])} यजमानस्य`
+                : `${joinParts([gotraGen, nameGen, upGen, spouseNomPhrase])} अहम्`;
+
+            return (
+              `${shreniPrakarHeader}${preamble}
+
+${manasSubject} ममोपात्त-समस्त-दुरितक्षयद्वारा श्रीसीतारामचन्द्रप्रीत्यर्थं, भगवदनुग्रह-प्राप्त्यर्थं, आयुरारोग्य-सौभाग्य-धैर्य-शौर्य-विद्या-बुद्धि-विवेक-वैराग्याभिवृद्ध्यर्थं, पुत्र-पौत्र-धन-धान्य-सम्पत्ति-सन्तति-सुख-समृद्ध्यर्थं, इष्टकाम्यार्थ-सिद्ध्यर्थं, सकल-विघ्न-बाधा-उपद्रव-शमनार्थं, ग्रहपीडा-दुःस्वप्न-दुर्निमित्त-निवारणार्थं, ऋण-रोग-शोक-भय-दुःख-दौर्भाग्य-निरसनार्थं, कुटुम्ब-परिवार-कल्याणार्थं, राष्ट्र-समाज-लोकमङ्गलार्थं, धर्मार्थ-काम-मोक्ष-चतुर्विध-पुरुषार्थ-सिद्ध्यर्थं, सर्वेषां जनानां सुख-शान्ति-सद्बुद्धि-सदाचार-वृद्ध्यर्थं, मनःशुद्धि-चित्तप्रसाद-भक्तिज्ञान-वैराग्य-प्राप्त्यर्थं, श्रुति-स्मृति-पुराणेतिहासोक्त-पुण्यफल-प्राप्त्यर्थं च श्रीगोस्वामि-तुलसीदास-विरचिते श्रीरामचरितमानसे श्रद्धा-भक्ति-पुरःसरं यथाशक्ति अखण्ड / नवाह्न / पारायण-पाठं, चयनित-चौपाई-मन्त्र-सम्पुट-सहितं ("${hlPerson(samputVerse)}") ${verbPoojan}।
+तदङ्गत्वेन श्रीसीतारामचन्द्र-लक्ष्मण-भरत-शत्रुघ्न-हनुमत्प्रीत्यर्थं, श्रीहनुमत्प्रसाद-सिद्ध्यर्थं, श्रीगणेश-गौरी-कलश-नवग्रह-पूजनं, ग्रन्थ-पूजनं, पाठ-नियम-पालनं, यथाशक्ति दीप-धूप-नैवेद्य-समर्पणं च ${verbPoojan}। पाठसमाप्तौ आरती-पुष्पाञ्जलि-क्षमा-प्रार्थना-ब्राह्मण-सन्तोषादिकं च करिष्ये ॥`
+            );
+          }
+
+          if (subType === "durga_kalash") {
+            const kalashVerb = reciterMode === "brahmin" ? "करिष्यति" : "करिष्ये";
+            return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} धन-धान्य-अकण्टक-राज्य-भोग्य-सन्ततिसुखान्वित-निखिल-मनोभिलसित-फल-प्राप्तिपूर्वकं साङ्ग-सायुध-ससवाहन-सपरिवार-श्रीदुर्गाप्रीतिकामः वार्षिक-शरत्कालीन-श्रीदुर्गापूजाङ्गभूतं कलशस्थापनं पूजनञ्च ${kalashVerb} ॥`;
+          }
+
+          if (subType === "griha_pravesh") {
+            const gbType = $("grihaBhumiTypeSelect")?.value || "apoorva_griha";
+            const gbDescMap = {
+              apoorva_griha: "नवनिर्मित-गृहे अपूर्व-गृहप्रवेशाख्यं कर्म, वास्तुमण्डल-पूजनं, श्रीगणेश-गौरी-कलश-नवग्रह-दशदिक्पाल-पूजनं तथा वास्तुशान्ति-हवनञ्च",
+              sapoorva_griha: "जीर्णोद्धार-सपूर्व-गृहप्रवेशाख्यं कर्म, वास्तुदेवता-पूजनं, श्रीगणेश-गौरी-कलश-नवग्रह-पूजनं तथा वास्तुशान्तिञ्च",
+              dwandwa_griha: "शुभ-गृहप्रवेशाख्यं कर्म, वास्तुपुरुष-पूजनं, श्रीगणेश-गौरी-कलश-नवग्रह-पूजनं तथा गृह-मङ्गल-शान्तिञ्च",
+              bhoomi_pujan: "नूतन-भवन-निर्माणार्थं भूमिपूजन-शिलान्यास-खातपूजनाख्यं कर्म, भूवराह-शेषनाग-वास्तुपुरुष-श्रीगणेश-गौरी-कलश-नवग्रह-पूजनञ्च"
+            };
+            const gbDesc = gbDescMap[gbType] || gbDescMap.apoorva_griha;
+            return (
+              shreniPrakarHeader +
+              `<span class="hl-mantra-head">गृह प्रवेश एवं वास्तु शांति संकल्प</span>
+` +
+              `${preamble}
+
+` +
+              `${subjPoojan} ममोपात्तदुरितक्षयपूर्वकम् अस्मिन् गृहे सर्वविध-भय-बाधा-रोग-दोष-निवारणार्थं, पुत्र-पौत्र-धन-धान्य-सौभाग्य-ऐश्वर्याभिवृद्ध्यर्थं, अखण्ड-सुख-शान्ति-समृद्धि-प्राप्त्यर्थं च ${hlPerson(gbDesc)} ${verbPoojan} ॥`
+            );
+          }
+
+          if (subType === "bhoomi_pujan") {
+            return (
+              shreniPrakarHeader +
+              `<span class="hl-mantra-head">भूमि पूजन एवं शिलान्यास संकल्प</span>
+` +
+              `${preamble}
+
+` +
+              `${subjPoojan} ममोपात्तदुरितक्षयपूर्वकं नूतन-गृह/भवन-निर्माण-कर्मणः निर्विघ्न-समाप्त्यर्थं, भूमि-दोष-शल्यादि-दोष-निवारणार्थं, दीर्घायुः-सुख-समृद्धि-प्राप्त्यर्थं च श्रीगणेश-गौरी-कलश-नवग्रह-भूवराह-अनन्त-शेषनाग-वास्तुपुरुष-पूजनपूर्वकं भूमिपूजनं शिलान्यासञ्च ${verbPoojan} ॥`
+            );
+          }
+
+          if (subType === "japa_anushthan") {
+            const mantraRaw = ($("japaMantraInput")?.value || "").trim();
+            const countRaw = ($("japaCountInput")?.value || "").trim();
+            const mantraPart = mantraRaw ? hlPerson(mantraRaw) : `${hlAmuk("(अमुक)")}-इष्टदेवता-मन्त्रस्य`;
+            const countPart = countRaw ? `${hlPerson(countRaw)}-सङ्ख्यकं` : `यथासङ्ख्यकं`;
+            return (
+              shreniPrakarHeader +
+              `<span class="hl-mantra-head">जप / मंत्र अनुष्ठान संकल्प</span>
+` +
+              `${preamble}
+
+` +
+              `${subjPoojan} ममोपात्तदुरितक्षयपूर्वकं सर्वारिष्ट-शमनार्थं, ग्रह-पीडा-निवारणार्थं, आयुरारोग्य-ऐश्वर्य-मनोभिलषित-सिद्ध्यर्थं च श्रीगणेश-गौरी-कलश-नवग्रह-पूजनपूर्वकं ${mantraPart} ${countPart} जपानुष्ठानं तदङ्ग-दशांश-हवन-तर्पण-मार्जन-ब्राह्मणभोजनादि-कर्म च ${verbPoojan} ॥`
+            );
+          }
+
+          if (subType === "rudrabhishek") {
+            const rType = $("rudraTypeSelect")?.value || "ekadashini";
+            const rDravya = $("rudraDravyaSelect")?.value || "ganga_dugdha";
+            const rTypeMap = {
+              ekadashini: "शुक्लयजुर्वेदीय-रुद्राष्टाध्यायी-मन्त्रैः एकादशिनी / लघुरुद्र-अभिषेकं",
+              maharudra: "महारुद्र / विशेष-रुद्र-अभिषेकं",
+              parthiv: "असङ्ख्य / पार्थिव-शिवलिंग-निर्माणपूर्वकं षोडशोपचार-पूजनं रुद्राभिषेकञ्च",
+              shravan_shivratri: "महापर्व-विशेषे भगवान् साम्बसदाशिवस्य षोडशोपचार-पूजनं रुद्राभिषेकञ्च"
+            };
+            const rDravyaMap = {
+              ganga_dugdha: "गङ्गाजल-दुग्ध-पञ्चामृत-धाराभिः",
+              ikshu_rasa: "इक्षुरस-दुग्ध-गङ्गाजल-धाराभिः",
+              ghrita: "गोघृत-दुग्ध-गङ्गाजल-धाराभिः",
+              madhu: "मधु-शर्करा-पञ्चामृत-धाराभिः",
+              shuddha_jala: "शुद्ध-तीर्थजल-बिल्वपत्र-समर्पणपूर्वकं"
+            };
+            return (
+              shreniPrakarHeader +
+              `<span class="hl-mantra-head">श्री रुद्राभिषेक पूजन संकल्प</span>
+` +
+              `${preamble}
+
+` +
+              `${subjPoojan} ममोपात्तदुरितक्षयपूर्वकम् कालसर्प-महामृत्यु-रोग-शोक-ग्रहबाधा-निवारणार्थं, आयुरारोग्य-पुत्र-पौत्र-धन-धान्य-ऐश्वर्य-सर्वमङ्गल-प्राप्त्यर्थं भगवान् आशुतोष-साम्बसदाशिव-प्रीत्यर्थं श्रीगणेश-गौरी-कलश-नवग्रह-पूजनपूर्वकं ${hlPerson(rDravyaMap[rDravya] || rDravyaMap.ganga_dugdha)} ${hlPerson(rTypeMap[rType] || rTypeMap.ekadashini)} ${verbPoojan} ॥`
+            );
+          }
+
+          if (subType === "valmiki_ramayana") {
+            return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} ममोपात्तदुरितक्षयपूर्वकं धर्म-अर्थ-काम-मोक्ष-चतुर्विध-पुरुषार्थ-सिद्ध्यर्थं, श्रीसीतारामचन्द्र-प्रीत्यर्थं च महर्षि-वाल्मीकि-प्रणीत-श्रीमद्वाल्मीकिरामायण-पारायणं पूजनञ्च ${verbPoojan} ॥`;
+          }
+
+          if (subType === "ganesh_poojan") {
+            return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} सकल-विघ्न-विनाशपूर्वकं सर्वकार्य-निर्विघ्न-सिद्ध्यर्थं, बुद्धि-रिद्धि-सिद्धि-प्राप्त्यर्थं च प्रथमपूज्य-श्रीगणेश-पूजनं ${verbPoojan} ॥`;
+          }
+
+          if (subType === "navagraha_vastu") {
+            return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} ग्रह-गोचर-वास्तु-दोष-शमनार्थं, गृह-परिवार-सुख-शान्ति-समृद्ध्यर्थं च नवग्रह-मण्डल-वास्तुपुरुष-पूजनं ${verbPoojan} ॥`;
+          }
+
+          const rawPurpose = ($("customPurposeInput")?.value || "").trim();
+          const customPurpose = formatToken(rawPurpose, "(अमुक)-विशेष-देवता-पूजन-कर्म");
+          return `${shreniPrakarHeader}${preamble}
+
+${subjPoojan} ममोपात्तदुरितक्षयपूर्वकं श्रुति-स्मृति-पुराणोक्त-फल-प्राप्त्यर्थं सकल-मनोरथ-सिद्ध्यर्थं च ${hlShreni1(rawPurpose || "(अमुक)-विशेष-देवता-पूजन-कर्म")} ${verbPoojan} ॥`;
+        } catch (err) {
+          return "संकल्प निर्माण में त्रुटि आई है। कृपया इनपुट जांचें या फ़ॉर्म रीसेट करें।";
+        }
+      }
+
+      function applyHighlightMode() {
+        const enabled = Boolean($("highlightToggle")?.checked);
+        $("sankalpOutput")?.classList.toggle("no-highlight", !enabled);
+        $("modalBody")?.classList.toggle("no-highlight", !enabled);
+      }
+
+      function renderSankalp() {
+        try {
+          updateFormVisibility();
+          const html = buildSankalpHtml();
+          const out = $("sankalpOutput");
+          if (out) out.innerHTML = html;
+          const mBody = $("modalBody");
+          if (mBody) mBody.innerHTML = html;
+          applyHighlightMode();
+        } catch (_) {}
+      }
+
+      function refreshLivePanchang() {
+        try {
+          const computed = computeHindiCalendarDefaults(new Date());
+          const p = state.panchang;
+          p.samvatsara = computed.samvatsara;
+          p.ayana = computed.ayana;
+          p.gola = computed.gola;
+          p.ritu = computed.ritu;
+          p.masa = computed.masa;
+          p.paksha = computed.paksha;
+          p.tithi = computed.tithi;
+          p.vasara = computed.vasara;
+          p.lagna = computed.lagna;
+          p.nakshatra = computed.nakshatra;
+          p.yoga = computed.yoga;
+          p.karana = computed.karana;
+          p.sunRashi = computed.sunRashi;
+          p.moonRashi = computed.moonRashi;
+          p.jupiterRashi = computed.jupiterRashi;
+          state.panchangSource = computed.sourceLabel;
+
+          if (!$("manualOverrideToggle")?.checked) {
+            syncPanchangInputs();
+          }
+          applyManualOverrideState();
+          renderSankalp();
+          showToast("लाइव दिनांक व रुद्र संवत्सर के अनुसार पंचांग ताज़ा किया गया।");
+        } catch (_) {
+          showToast("पंचांग ताज़ा करते समय समस्या आई।");
+        }
+      }
+
+      function detectLiveLocation() {
+        try {
+          if (!navigator.geolocation) {
+            showToast("इस ब्राउज़र में GPS/लोकेशन उपलब्ध नहीं है। आप मैनुअल ओवरराइड से स्थान लिख सकते हैं।");
+            return;
+          }
+          showToast("लाइव लोकेशन प्राप्त की जा रही है...");
+          navigator.geolocation.getCurrentPosition(
+            async (pos) => {
+              try {
+                const lat = pos.coords.latitude.toFixed(4);
+                const lon = pos.coords.longitude.toFixed(4);
+                let city = "";
+                let district = "";
+                let stateName = "";
+
+                if (typeof fetch === "function") {
+                  try {
+                    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+                    const resp = await fetch(url, { headers: { "Accept": "application/json" } });
+                    if (resp && resp.ok) {
+                      const data = await resp.json();
+                      const addr = data.address || {};
+                      city = addr.village || addr.town || addr.city || addr.suburb || "";
+                      district = addr.state_district || addr.county || "";
+                      stateName = addr.state ? `${addr.state}, ${addr.country || "भारत"}` : (addr.country || "");
+                    }
+                  } catch (_) {}
+                }
+
+                if (city || district || stateName) {
+                  if (city) state.panchang.village = city;
+                  if (district) state.panchang.district = district;
+                  if (stateName) state.panchang.state = stateName;
+                  state.locationSource = `${city || district || "लाइव स्थान"} (${lat}°N, ${lon}°E)`;
+                } else {
+                  state.locationSource = `अक्षांश ${lat}°N, देशांतर ${lon}°E`;
+                }
+
+                if (!$("manualOverrideToggle")?.checked) {
+                  syncPanchangInputs();
+                }
+                applyManualOverrideState();
+                renderSankalp();
+                showToast("स्थान अपडेट हो गया है।");
+              } catch (_) {
+                showToast("स्थान विवरण पढ़ने में समस्या आई।");
+              }
+            },
+            () => {
+              showToast("लोकेशन अनुमति नहीं मिली या समय समाप्त हुआ। आप मैनुअल ओवरराइड से स्थान भर सकते हैं।");
+            },
+            { timeout: 8000 }
+          );
+        } catch (_) {
+          showToast("लोकेशन सेवा उपलब्ध नहीं है।");
+        }
+      }
+
+      async function copyPlainText(fromModal) {
+        const sourceEl = fromModal ? $("modalBody") : $("sankalpOutput");
+        const text = (sourceEl?.innerText || sourceEl?.textContent || "").trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast("संकल्प क्लिपबोर्ड पर कॉपी हो गया है।");
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("संकल्प कॉपी हो गया है।");
+        } catch (_) {
+          showToast("कॉपी नहीं हो सका। कृपया टेक्स्ट चुनकर कॉपी करें।");
+        }
+      }
+
+      function openReciteModal() {
+        const modal = $("reciteModal");
+        const body = $("modalBody");
+        if (!modal || !body) return;
+        body.innerHTML = $("sankalpOutput")?.innerHTML || "";
+        body.style.fontSize = `${state.modalFontSize}px`;
+        applyHighlightMode();
+        modal.classList.add("open");
+      }
+
+      function closeReciteModal() {
+        $("reciteModal")?.classList.remove("open");
+      }
+
+      function resetAllForm() {
+        try {
+          const inputIds = [
+            "gotraInput", "nameInput", "wifeNameInput", "customSamputInput",
+            "customPurposeInput", "japaMantraInput", "japaCountInput",
+            "groomName", "groomGotra", "brideName",
+            "brideGotra", "groomFather", "brideFather", "kanyaNameInput",
+            "varNameInput", "recipientInput", "dravyaInput"
+          ];
+          inputIds.forEach((id) => {
+            const el = $(id);
+            if (el) el.value = "";
+          });
+
+          if ($("categorySelect")) $("categorySelect").value = "poojan";
+          populateSubTypes("poojan", false);
+          if ($("samputSelect")) $("samputSelect").value = "sarva_mangal";
+          if ($("upadhiSelect")) $("upadhiSelect").value = "sharma_varma_gupta";
+          if ($("antyaMethodSelect")) $("antyaMethodSelect").value = "brahmin_for_mumurshu";
+          if ($("grihaBhumiTypeSelect")) $("grihaBhumiTypeSelect").value = "apoorva_griha";
+          if ($("rudraTypeSelect")) $("rudraTypeSelect").value = "ekadashini";
+          if ($("rudraDravyaSelect")) $("rudraDravyaSelect").value = "ganga_dugdha";
+
+          const selfRadio = document.querySelector('input[name="reciterMode"][value="self"]');
+          if (selfRadio) selfRadio.checked = true;
+          const ekakiRadio = document.querySelector('input[name="spouseMode"][value="ekaki"]');
+          if (ekakiRadio) ekakiRadio.checked = true;
+          const kanyaPakshaRadio = document.querySelector('input[name="vivahPaksha"][value="kanya"]');
+          if (kanyaPakshaRadio) kanyaPakshaRadio.checked = true;
+          const pitaRelRadio = document.querySelector('input[name="kanyaRelation"][value="pita"]');
+          if (pitaRelRadio) pitaRelRadio.checked = true;
+
+          if ($("manualOverrideToggle")) $("manualOverrideToggle").checked = false;
+          if ($("highlightToggle")) $("highlightToggle").checked = true;
+
+          state.panchang = {
+            placeKind: "gram",
+            village: "पिथनपुर (तहसील कुंडा)",
+            district: "प्रतापगढ़",
+            state: "उत्तर प्रदेश, भारत",
+            vikramSamvat: "२०८३",
+            samvatsara: "रुद्र (रौद्र)",
+            ayana: "दक्षिणायने",
+            gola: "दक्षिणगोले",
+            ritu: "हेमन्त ऋतौ",
+            masa: "मार्गशीर्ष मासे",
+            paksha: "शुक्ल पक्षे",
+            tithi: "षष्ठी तिथौ",
+            vasara: "सोमवासरे",
+            lagna: "मकर लग्ने",
+            nakshatra: "धनिष्ठा नक्षत्रे",
+            yoga: "व्याघात योगे",
+            karana: "कौलव करणे",
+            sunRashi: "धनु",
+            moonRashi: "कुम्भ",
+            jupiterRashi: "कर्क"
+          };
+          state.panchangSource = "मानक पंचांग (रुद्र संवत्सर)";
+          state.locationSource = "प्रतापगढ़, उ.प्र. (डिफ़ॉल्ट)";
+
+          syncPanchangInputs();
+          applyManualOverrideState();
+          renderSankalp();
+          showToast("फ़ॉर्म रीसेट कर दिया गया है।");
+        } catch (_) {}
+      }
+
+      function bindEvents() {
+        $("placeKindSelect")?.addEventListener("change", () => {
+          updatePlaceLabel();
+          renderSankalp();
+        });
+
+        $("categorySelect")?.addEventListener("change", () => {
+          populateSubTypes($("categorySelect").value, false);
+          renderSankalp();
+        });
+
+        const liveChangeIds = [
+          "subTypeSelect", "samputSelect", "customSamputInput", "customPurposeInput",
+          "grihaBhumiTypeSelect", "japaMantraInput", "japaCountInput",
+          "rudraTypeSelect", "rudraDravyaSelect",
+          "gotraInput", "nameInput", "upadhiSelect", "wifeNameInput", "antyaMethodSelect",
+          "groomName", "groomGotra", "brideName", "brideGotra", "groomFather", "brideFather",
+          "kanyaNameInput", "varNameInput", "recipientInput", "dravyaInput",
+          "locVillage", "locDistrict", "locState",
+          "pVikramSamvat", "pSamvatsara", "pAyana", "pGola", "pRitu", "pMasa", "pPaksha",
+          "pTithi", "pVasara", "pLagna", "pNakshatra", "pYoga", "pKarana",
+          "pSunRashi", "pMoonRashi", "pJupiterRashi"
+        ];
+
+        liveChangeIds.forEach((id) => {
+          const el = $(id);
+          if (el) {
+            el.addEventListener("input", renderSankalp);
+            el.addEventListener("change", renderSankalp);
+          }
+        });
+
+        document.querySelectorAll('input[name="reciterMode"], input[name="spouseMode"], input[name="vivahPaksha"], input[name="kanyaRelation"]').forEach((radio) => {
+          radio.addEventListener("change", renderSankalp);
+        });
+
+        $("highlightToggle")?.addEventListener("change", applyHighlightMode);
+
+        $("manualOverrideToggle")?.addEventListener("change", () => {
+          if ($("manualOverrideToggle").checked) {
+            readPanchangFromInputs();
+          } else {
+            syncPanchangInputs();
+          }
+          applyManualOverrideState();
+          renderSankalp();
+        });
+
+        $("refreshPanchangBtn")?.addEventListener("click", refreshLivePanchang);
+        $("detectLocationBtn")?.addEventListener("click", detectLiveLocation);
+        $("copyBtn")?.addEventListener("click", () => copyPlainText(false));
+        $("modalCopyBtn")?.addEventListener("click", () => copyPlainText(true));
+        $("reciteBtn")?.addEventListener("click", openReciteModal);
+        $("closeModalBtn")?.addEventListener("click", closeReciteModal);
+        $("reciteModal")?.addEventListener("click", (e) => {
+          if (e.target === $("reciteModal")) closeReciteModal();
+        });
+
+        $("fontIncBtn")?.addEventListener("click", () => {
+          state.modalFontSize = Math.min(44, state.modalFontSize + 3);
+          if ($("modalBody")) $("modalBody").style.fontSize = `${state.modalFontSize}px`;
+        });
+
+        $("fontDecBtn")?.addEventListener("click", () => {
+          state.modalFontSize = Math.max(16, state.modalFontSize - 3);
+          if ($("modalBody")) $("modalBody").style.fontSize = `${state.modalFontSize}px`;
+        });
+
+        $("printBtn")?.addEventListener("click", () => {
+          try {
+            window.print();
+          } catch (_) {
+            showToast("ब्राउज़र के प्रिंट विकल्प (Ctrl+P) का उपयोग करें।");
+          }
+        });
+
+        $("resetBtn")?.addEventListener("click", resetAllForm);
+      }
+
+      function initApp() {
+        try {
+          populateSamputSelect();
+          populateSubTypes("poojan", false);
+          syncPanchangInputs();
+          applyManualOverrideState();
+          bindEvents();
+          renderSankalp();
+        } catch (err) {
+          const out = $("sankalpOutput");
+          if (out) {
+            out.textContent = "प्रारंभिक लोड में समस्या आई। कृपया पृष्ठ को रीलोड करें।";
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

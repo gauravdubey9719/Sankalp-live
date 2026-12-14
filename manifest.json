@@ -1,0 +1,32 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "SANKALP LIVE",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Sankalp live",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "isPng": true,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": true
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "isPng": true,
+      "is512x512": true,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "Com.sankalplive.com"
+}
